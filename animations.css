@@ -1,0 +1,281 @@
+/* ============================================================
+   RIDA ALHILI PORTFOLIO — ANIMATION LAYER CSS
+   animations.css — Added on top of style.css, never modifies it.
+   
+   Contains:
+   - Lenis scroll override (prevents double scroll)
+   - Character split animation base styles
+   - Scroll progress bar
+   - Cursor trail
+   - Enhanced hover states (non-breaking)
+   - Image reveal initial states
+   - Performance optimizations
+   - Mobile overrides
+   ============================================================ */
+
+/* ─── LENIS SCROLL ─────────────────────────────────────── */
+/* Lenis requires html to not have scroll-behavior:smooth
+   (it handles smoothing itself). We conditionally override. */
+html.lenis {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ─── CHARACTER SPLIT ANIMATION BASE ────────────────────── */
+/* .anim-char wraps each character for overflow clipping */
+.anim-char {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  line-height: inherit;
+}
+
+/* Inner element — the one that actually animates */
+.anim-char-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Gradient text preserves gradient after split */
+.gradient-text .anim-char-inner {
+  background: inherit;
+  -webkit-background-clip: inherit;
+  background-clip: inherit;
+  -webkit-text-fill-color: inherit;
+}
+
+/* ─── SCROLL PROGRESS BAR ───────────────────────────────── */
+#scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), #7c3aed, #f97316);
+  z-index: 9999;
+  pointer-events: none;
+  box-shadow: 0 0 8px rgba(0, 212, 255, 0.5), 0 0 2px rgba(0, 212, 255, 0.3);
+  transition: width 0.05s linear;
+}
+
+/* ─── CURSOR TRAIL DOTS ─────────────────────────────────── */
+.cursor-trail-dot {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: left, top;
+  /* Sizes and opacities set dynamically in JS */
+}
+
+/* ─── MAGNETIC BUTTON PREP ──────────────────────────────── */
+/* Ensure buttons don't conflict with CSS transforms */
+.cta-primary,
+.cta-secondary,
+.nav-cta,
+.cv-dl-btn,
+.social-btn {
+  will-change: transform;
+  /* GSAP handles all transforms — remove CSS hover transforms
+     to prevent conflict with magnetic effect */
+}
+
+/* Override CSS hover transforms for elements with magnetic effect
+   so only GSAP controls movement */
+@media (hover: hover) {
+  .cta-primary:hover,
+  .cta-secondary:hover,
+  .nav-cta:hover,
+  .social-btn:hover {
+    transform: none; /* GSAP handles this */
+  }
+  
+  /* Keep box-shadow and color changes from CSS */
+  .cta-primary:hover {
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+  }
+  .nav-cta:hover {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+  }
+  .social-btn:hover {
+    border-color: rgba(0, 212, 255, 0.4);
+    color: var(--primary);
+    background: rgba(0, 212, 255, 0.08);
+  }
+}
+
+/* ─── IMAGE REVEAL INITIAL STATES ──────────────────────── */
+/* Set initial clip-path for about frame reveal */
+.about-frame {
+  clip-path: inset(0 100% 0 0);
+  will-change: clip-path;
+}
+
+/* Activity images initial state for GSAP scale reveal */
+.activity-img {
+  will-change: transform, opacity;
+}
+
+/* Exp gallery initial state */
+.exp-img-item {
+  will-change: transform, opacity;
+}
+
+/* ─── ENHANCED CARD HOVER STATES ───────────────────────── */
+/* GSAP handles transforms; CSS handles other properties */
+@media (hover: hover) {
+  .skill-card:hover {
+    transform: none; /* GSAP handles scale */
+    background: rgba(15, 23, 42, 0.75);
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+  
+  .proj-card:hover {
+    transform: none; /* GSAP handles y + scale */
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  }
+  
+  .activity-card:hover {
+    transform: none; /* GSAP handles y */
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.3);
+  }
+  
+  .cert-row:hover {
+    transform: none; /* GSAP handles x */
+    background: rgba(15, 23, 42, 0.7);
+    border-left-color: var(--primary);
+  }
+  
+  .exp-card:hover {
+    transform: none;
+    background: rgba(15, 23, 42, 0.8);
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+}
+
+/* ─── SECTION WILL-CHANGE PREP ──────────────────────────── */
+/* Prime GPU layers for sections that will animate */
+#about,
+#experience,
+#skills,
+#projects,
+#activities,
+#contact {
+  will-change: opacity;
+}
+
+/* ─── TIMELINE DOT INITIAL STATE ────────────────────────── */
+/* GSAP will scale them in; start at 0 */
+.tl-dot {
+  will-change: transform, opacity;
+}
+
+/* ─── SMOOTH SECTION LABELS ────────────────────────────── */
+/* Section label texts should start invisible; GSAP handles reveal */
+.section-label-text {
+  will-change: transform, opacity;
+}
+
+/* ─── SCROLL SNAP POLISH ─────────────────────────────────── */
+/* Prevent jank during Lenis scroll on Chrome */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── NAV SHRINK PREP ───────────────────────────────────── */
+#navbar .logo-text {
+  will-change: font-size;
+  display: inline-block; /* needed for GSAP font-size anim */
+}
+
+/* ─── HERO IMAGE PARALLAX PREP ──────────────────────────── */
+.hero-image {
+  will-change: transform;
+}
+
+.float-badge {
+  will-change: transform;
+}
+
+/* ─── MOBILE — reduce / disable heavy effects ───────────── */
+@media (max-width: 767px) {
+  /* No cursor trail on mobile */
+  .cursor-trail-dot {
+    display: none;
+  }
+  
+  /* Simpler card hovers on mobile */
+  .skill-card:hover,
+  .proj-card:hover,
+  .activity-card:hover {
+    transform: none;
+  }
+  
+  /* Remove will-change on mobile for memory savings */
+  .hero-image,
+  .float-badge,
+  .hero-orb,
+  .anim-char-inner {
+    will-change: auto;
+  }
+  
+  /* About frame clip-path reveal still plays on mobile 
+     but we ensure it starts visible in case GSAP is slow */
+  .about-frame {
+    clip-path: none;
+    /* Let it be visible by default on mobile */
+  }
+}
+
+/* ─── PERFORMANCE — requestAnimationFrame paint hints ─────── */
+.hero-orb {
+  will-change: transform;
+}
+
+.section-glow-blob {
+  will-change: transform;
+}
+
+/* ─── GSAP INITIAL STATE OVERRIDES ──────────────────────── */
+/* Ensure hero elements don't flash before GSAP takes over */
+.hero-badge {
+  opacity: 0;
+}
+.hero-title {
+  opacity: 0;
+}
+.hero-content > div.text-xl {
+  opacity: 0;
+}
+.hero-content > p {
+  opacity: 0;
+}
+.cta-primary,
+.cta-secondary {
+  opacity: 0;
+}
+.social-btn {
+  opacity: 0;
+}
+.hero-image {
+  opacity: 0;
+}
+.float-badge {
+  opacity: 0;
+}
+.scroll-indicator {
+  opacity: 0;
+}
+
+/* These are then animated in by GSAP (existing script.js tl + our layer) */

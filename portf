@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rida Alhili | Industrial Engineer · re:design</title>
+    <!-- Tailwind + AOS + Lucide -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0f;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* animated gradient background (hero & sections) */
+        .gradient-bg {
+            background: radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.12) 0%, transparent 50%),
+                #0a0a0f;
+        }
+
+        .glass {
+            background: rgba(20, 20, 30, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .glass-card {
+            background: rgba(15, 20, 30, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(59, 130, 246, 0.3);
+            box-shadow: 0 25px 40px -10px rgba(0, 150, 255, 0.25);
+        }
+
+        /* tilt effect (subtle 3d) */
+        .tilt-hover {
+            transition: transform 0.2s ease;
+        }
+
+        .tilt-hover:hover {
+            transform: perspective(800px) rotateX(2deg) rotateY(2deg) scale(1.02);
+        }
+
+        /* floating animation */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .float-animation {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        /* custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #3b82f6, #a855f7);
+            border-radius: 8px;
+        }
+
+        /* typing cursor */
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2em;
+            background: #3b82f6;
+            margin-left: 4px;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0
+            }
+        }
+
+        /* nav underline animation */
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #3b82f6, #c084fc);
+            transition: width 0.2s;
+        }
+
+        .nav-link:hover::after {
+            width: 70%;
+        }
+
+        /* image fallback */
+        .img-fallback {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px dashed #3b82f6;
+        }
+
+        /* particle-like shapes */
+        .particle {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.2), transparent 70%);
+            filter: blur(50px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* mobile menu animation */
+        .mobile-menu-enter {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-enter.active {
+            max-height: 300px;
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body class="gradient-bg relative">
+
+    <!-- floating particles -->
+    <div class="particle" style="top:10vh; left:0;"></div>
+    <div class="particle"
+        style="bottom:10vh; right:0; background: radial-gradient(circle at 30% 30%, rgba(168,85,247,0.15), transparent 70%);">
+    </div>
+
+    <!-- PDF Modal (unchanged but modernised) -->
+    <div id="pdfModal" class="fixed inset-0 bg-black/90 backdrop-blur-lg z-[100] hidden items-center justify-center p-4"
+        onclick="closePdf()">
+        <div class="bg-gray-900/90 rounded-2xl w-full max-w-4xl border border-gray-700 overflow-hidden"
+            onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center p-4 bg-gray-800/50 border-b border-gray-700">
+                <h3 id="pdfTitle" class="text-white font-bold">Certificate</h3>
+                <button onclick="closePdf()" class="text-gray-400 hover:text-white"><i data-lucide="x"
+                        class="w-6 h-6"></i></button>
+            </div>
+            <iframe id="pdfViewer" src="" width="100%" height="600px" style="border:none; background:#fff;"></iframe>
+        </div>
+    </div>
+
+    <!-- Navigation glassmorphism + animated underline -->
+    <nav class="fixed w-full z-50 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0"><span
+                        class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">RA.</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home"
+                        class="nav-link text-sm font-medium text-gray-300 hover:text-white transition">Home</a>
+                    <a href="#about" class="nav-link text-sm font-medium text-gray-300 hover:text-white">About</a>
+                    <a href="#experience"
+                        class="nav-link text-sm font-medium text-gray-300 hover:text-white">Experience</a>
+                    <a href="#skills" class="nav-link text-sm font-medium text-gray-300 hover:text-white">Skills</a>
+                    <a href="#projects" class="nav-link text-sm font-medium text-gray-300 hover:text-white">Projects</a>
+                    <a href="#activities"
+                        class="nav-link text-sm font-medium text-gray-300 hover:text-white">Activities</a>
+                    <a href="#contact"
+                        class="bg-gradient-to-r from-blue-600 to-purple-600 hover:shadow-[0_0_20px_#3b82f6] px-5 py-2 rounded-full text-sm font-semibold transition-all">Contact</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="menuBtn" class="text-gray-300 focus:outline-none"><i data-lucide="menu"
+                            class="w-6 h-6"></i></button>
+                </div>
+            </div>
+        </div>
+        <div id="mobileMenu"
+            class="md:hidden mobile-menu-enter bg-gray-900/95 backdrop-blur-lg border-t border-white/5">
+            <div class="px-4 py-3 space-y-2">
+                <a href="#home" class="block py-2 text-gray-300 hover:text-blue-400">Home</a>
+                <a href="#about" class="block py-2 text-gray-300 hover:text-blue-400">About</a>
+                <a href="#experience" class="block py-2 text-gray-300 hover:text-blue-400">Experience</a>
+                <a href="#skills" class="block py-2 text-gray-300 hover:text-blue-400">Skills</a>
+                <a href="#projects" class="block py-2 text-gray-300 hover:text-blue-400">Projects</a>
+                <a href="#activities" class="block py-2 text-gray-300 hover:text-blue-400">Activities</a>
+                <a href="#contact" class="block py-2 text-blue-400 font-semibold">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero with floating image & typewriter -->
+    <section id="home" class="min-h-screen flex items-center relative overflow-hidden pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- left vector (floating) -->
+                <div data-aos="fade-right" data-aos-duration="1000" class="order-2 md:order-1 flex justify-center">
+                    <div class="relative w-full max-w-lg float-animation">
+                        <div class="rounded-2xl bg-white/5 backdrop-blur-sm p-4 border border-white/10 shadow-2xl">
+                            <img src="images/hero/hero-vector.png" alt="Industrial Engineering"
+                                class="w-full h-auto object-contain"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="img-fallback hidden flex-col p-8"><i data-lucide="image"
+                                    class="w-16 h-16 text-gray-500"></i>
+                                <p class="text-sm text-gray-400">images/hero/hero-vector.png</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- right content -->
+                <div data-aos="fade-left" data-aos-duration="1000" class="order-1 md:order-2 text-center md:text-left">
+                    <div class="flex justify-center md:justify-start gap-2 mb-4 flex-wrap">
+                        <span
+                            class="px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/30 text-blue-300 text-sm font-medium backdrop-blur-sm">Process
+                            Optimization</span>
+                        <span
+                            class="px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-400/30 text-purple-300 text-sm font-medium backdrop-blur-sm">Open
+                            to work</span>
+                    </div>
+                    <p class="text-blue-300 font-mono text-sm tracking-widest mb-4">INDUSTRIAL ENGINEERING · FINAL YEAR
+                    </p>
+                    <h1 class="text-5xl md:text-6xl font-bold mb-4">Hi, I'm <span
+                            class="bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">Rida
+                            Alhili</span></h1>
+                    <div
+                        class="text-xl md:text-2xl text-gray-300 mb-6 h-10 flex items-center justify-center md:justify-start">
+                        <span id="typing-text"></span><span class="cursor"></span>
+                    </div>
+                    <p class="text-gray-400 max-w-xl mb-8 text-lg leading-relaxed">Final‑year Industrial Engineering
+                        student @ ENSA Agadir, specialized in <span class="text-blue-400">Supply Chain</span>, <span
+                            class="text-purple-400">Operational Excellence</span> and <span
+                            class="text-pink-400">Process Optimization</span>. Based in Casablanca–Settat.</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <a href="#experience"
+                            class="group relative bg-gradient-to-r from-blue-600 to-purple-600 px-8 py-4 rounded-full font-semibold overflow-hidden shadow-xl hover:shadow-blue-500/30 transition-all"><span
+                                class="relative z-10">View Experience</span>
+                            <div
+                                class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform">
+                            </div>
+                        </a>
+                        <a href="#contact"
+                            class="border border-blue-500/50 bg-white/5 backdrop-blur-sm text-blue-300 px-8 py-4 rounded-full font-semibold hover:bg-blue-600/20 hover:border-blue-400 transition-all">Get
+                            In Touch</a>
+                    </div>
+                    <div class="mt-8 flex justify-center md:justify-start gap-6">
+                        <a href="https://linkedin.com/in/rida-alhili-042b90278" target="_blank"
+                            class="text-gray-400 hover:text-blue-400 transition"><i data-lucide="linkedin"
+                                class="w-6 h-6"></i></a>
+                        <a href="mailto:redaalhili2001@gmail.com" class="text-gray-400 hover:text-purple-400"><i
+                                data-lucide="mail" class="w-6 h-6"></i></a>
+                        <a href="tel:+212684267918" class="text-gray-400 hover:text-pink-400"><i data-lucide="phone"
+                                class="w-6 h-6"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 hidden md:block">
+                <i data-lucide="chevron-down" class="w-6 h-6 text-blue-400 animate-bounce"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- About (glass card + AOS) -->
+    <section id="about" class="py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-up" data-aos-duration="800">
+                    <div class="glass-card rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+                        <img src="images/hero/about-photo.jpg" alt="Rida" class="w-full h-[500px] object-cover"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-fallback hidden h-[500px]"><i data-lucide="user"
+                                class="w-20 h-20 text-gray-500"></i></div>
+                    </div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="150">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6"><span
+                            class="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">About
+                            Me</span></h2>
+                    <div class="space-y-4 text-gray-300 text-lg">
+                        <p>Final‑year Industrial Engineering student at <span class="text-blue-400">ENSA Agadir</span>,
+                            passionate about building efficient and resilient systems.</p>
+                        <p>Data‑driven mindset, <span class="text-purple-400">Lean methodologies</span>, systemic
+                            vision. Worked across aviation, manufacturing, railway.</p>
+                    </div>
+                    <div class="mt-8 grid grid-cols-2 gap-4">
+                        <div class="flex items-center gap-3 glass-card p-3 rounded-xl"><i data-lucide="plane"
+                                class="w-5 h-5 text-blue-400"></i><span class="font-medium">Aviation</span></div>
+                        <div class="flex items-center gap-3 glass-card p-3 rounded-xl"><i data-lucide="factory"
+                                class="w-5 h-5 text-purple-400"></i><span>Manufacturing</span></div>
+                        <div class="flex items-center gap-3 glass-card p-3 rounded-xl"><i data-lucide="train"
+                                class="w-5 h-5 text-pink-400"></i><span>Railway</span></div>
+                        <div class="flex items-center gap-3 glass-card p-3 rounded-xl"><i data-lucide="truck"
+                                class="w-5 h-5 text-indigo-400"></i><span>Supply Chain</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience (timeline with glass cards + hover tilt) -->
+    <section id="experience" class="py-28">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 data-aos="fade-up" class="text-4xl md:text-5xl font-bold text-center mb-4">Professional Experience</h2>
+            <p data-aos="fade-up" class="text-gray-400 text-center mb-16">Aviation · Manufacturing · Railway</p>
+            <div class="relative">
+                <div
+                    class="absolute left-6 md:left-1/2 transform md:-translate-x-1/2 w-0.5 h-full bg-gradient-to-b from-blue-500 via-purple-500 to-pink-500">
+                </div>
+                <!-- SEGULA -->
+                <div data-aos="fade-right"
+                    class="relative pl-16 md:pl-0 md:flex md:justify-end mb-12 md:w-1/2 md:left-1/2">
+                    <div class="md:w-[90%] glass-card p-6 rounded-2xl tilt-hover border-l-4 border-blue-500">
+                        <div
+                            class="absolute left-0 top-6 w-12 h-12 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 flex items-center justify-center border-4 border-gray-900 -ml-6 md:ml-0 md:left-auto md:right-full md:mr-6">
+                            <i data-lucide="briefcase" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Supply Chain Assistant Engineer · SEGULA</h3>
+                        <p class="text-blue-400 text-sm mb-2">Feb 2026 – present · Agadir</p>
+                        <ul class="space-y-2 text-gray-300 text-sm">
+                            <li>✓ Material flow optimization</li>
+                            <li>✓ Planning & procurement</li>
+                        </ul>
+                        <div class="exp-gallery flex gap-2 mt-3"> <img src="images/experience/segula-1.jpg"
+                                class="w-20 h-20 object-cover rounded cursor-pointer hover:scale-150 transition"
+                                onclick="window.open(this.src)"> <img src="images/experience/segula-2.jpg"
+                                class="w-20 h-20 object-cover rounded cursor-pointer hover:scale-150"
+                                onclick="window.open(this.src)"> <img src="images/experience/segula-3.jpg"
+                                class="w-20 h-20 object-cover rounded cursor-pointer hover:scale-150"
+                                onclick="window.open(this.src)"> </div>
+                    </div>
+                </div>
+                <!-- ROYAL AIR MAROC -->
+                <div data-aos="fade-left" class="relative pl-16 md:pl-0 md:w-1/2 mb-12">
+                    <div class="glass-card p-6 rounded-2xl tilt-hover border-l-4 border-purple-500">
+                        <div
+                            class="absolute left-0 top-6 w-12 h-12 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 flex items-center justify-center border-4 border-gray-900 -ml-6">
+                            <i data-lucide="plane" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">RAM · Reliability Analyst B787</h3>
+                        <p class="text-purple-400 text-sm">Jul 2025 – Aug 2025 · Casablanca</p>
+                        <ul class="space-y-2 text-gray-300 text-sm">
+                            <li>✓ Maintenance data analysis</li>
+                            <li>✓ Streamlit dashboard</li>
+                        </ul>
+                        <div class="exp-gallery flex gap-2 mt-3"> <img src="images/experience/ram-1.jpg"
+                                class="w-20 h-20 object-cover rounded" onclick="window.open(this.src)"> <img
+                                src="images/experience/ram-2.jpg" class="w-20 h-20 object-cover rounded"
+                                onclick="window.open(this.src)"> <img src="images/experience/ram-3.jpg"
+                                class="w-20 h-20 object-cover rounded" onclick="window.open(this.src)"> </div>
+                    </div>
+                </div>
+                <!-- IP -->
+                <div data-aos="fade-right"
+                    class="relative pl-16 md:pl-0 md:flex md:justify-end mb-12 md:w-1/2 md:left-1/2">
+                    <div class="md:w-[90%] glass-card p-6 rounded-2xl tilt-hover border-l-4 border-pink-500">
+                        <div
+                            class="absolute left-0 top-6 w-12 h-12 rounded-full bg-gradient-to-r from-pink-600 to-orange-600 border-4 border-gray-900 -ml-6">
+                            <i data-lucide="factory" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">International Paper · TPM Intern</h3>
+                        <p class="text-pink-400 text-sm">Feb 2025 – Apr 2025 · Agadir</p>
+                        <ul>
+                            <li>✓ TRS evaluation, AMDEC</li>
+                            <li>✓ Bottleneck analysis</li>
+                        </ul>
+                        <div class="exp-gallery flex gap-2 mt-3"> <img src="images/experience/ip-1.jpg"
+                                class="w-20 h-20 object-cover rounded" onclick="window.open(this.src)"> <img
+                                src="images/experience/ip-2.jpg" class="w-20 h-20 object-cover rounded"
+                                onclick="window.open(this.src)"> <img src="images/experience/ip-3.jpg"
+                                class="w-20 h-20 object-cover rounded" onclick="window.open(this.src)"> </div>
+                    </div>
+                </div>
+                <!-- ONCF -->
+                <div data-aos="fade-left" class="relative pl-16 md:pl-0 md:w-1/2">
+                    <div class="glass-card p-6 rounded-2xl tilt-hover border-l-4 border-orange-500">
+                        <div
+                            class="absolute left-0 top-6 w-12 h-12 rounded-full bg-gradient-to-r from-orange-600 to-red-600 border-4 border-gray-900 -ml-6">
+                            <i data-lucide="train" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">ONCF · Maintenance Intern</h3>
+                        <p class="text-orange-400 text-sm">Aug 2024 · Casablanca</p>
+                        <ul>
+                            <li>✓ PDCA, HVAC/brake systems</li>
+                        </ul>
+                        <div class="exp-gallery flex gap-2 mt-3"> <img src="images/experience/oncf-1.jpg"
+                                class="w-20 h-20 object-cover rounded" onclick="window.open(this.src)"> <img
+                                src="images/experience/oncf-2.jpg" class="w-20 h-20 object-cover rounded"
+                                onclick="window.open(this.src)"> <img src="images/experience/oncf-3.jpg"
+                                class="w-20 h-20 object-cover rounded" onclick="window.open(this.src)"> </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Certs (glass grid) -->
+    <section class="py-28 bg-black/20">
+        <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-8">
+            <div data-aos="fade-up" class="glass-card p-8 rounded-3xl">
+                <h3 class="text-2xl font-bold mb-6 flex items-center gap-3"><i data-lucide="graduation-cap"
+                        class="text-blue-400"></i>Education</h3>
+                <div class="flex gap-4 items-start">
+                    <div class="w-16 h-16 rounded-xl bg-white/5 flex items-center justify-center"><img
+                            src="images/logos/ensa-logo.jpg" class="max-w-full max-h-full object-contain p-2"></div>
+                    <div>
+                        <h4 class="font-bold text-white">Diplôme d'Ingénieur · Industrial Eng.</h4>
+                        <p class="text-blue-300">ENSA Agadir</p>
+                        <p class="text-gray-400 text-sm">Supply Chain, Lean, Operations</p>
+                    </div>
+                </div>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="100" class="glass-card p-8 rounded-3xl">
+                <h3 class="text-2xl font-bold mb-6 flex items-center gap-3"><i data-lucide="award"
+                        class="text-purple-400"></i>Certifications</h3>
+                <div class="space-y-4">
+                    <div class="cert-card flex gap-3 items-center cursor-pointer group"
+                        onclick="openPdf('certificates/rutgers-certificate.pdf','Rutgers SCM')">
+                        <div class="w-12 h-12 rounded-lg bg-white/5 flex items-center justify-center"><img
+                                src="images/logos/rutgers-logo.png" class="max-w-full max-h-full p-1"></div>
+                        <div>
+                            <p class="font-semibold group-hover:text-blue-400">Supply Chain Management · Rutgers</p>
+                            <p class="text-xs text-gray-400">click to view</p>
+                        </div>
+                    </div>
+                    <div class="cert-card flex gap-3 items-center cursor-pointer group"
+                        onclick="openPdf('certificates/google-certificate.pdf','Google Python')">
+                        <div class="w-12 h-12 rounded-lg bg-white/5"><img src="images/logos/google-logo.jpg"
+                                class="p-1"></div>
+                        <div>
+                            <p class="font-semibold group-hover:text-blue-400">Google Data Analysis with Python</p>
+                        </div>
+                    </div>
+                    <div class="cert-card flex gap-3 items-center cursor-pointer group"
+                        onclick="openPdf('certificates/sixsigma-certificate.pdf','Six Sigma Yellow Belt')">
+                        <div class="w-12 h-12 rounded-lg bg-white/5"><img src="images/logos/kennesaw-logo.png"
+                                class="p-1"></div>
+                        <div>
+                            <p class="font-semibold group-hover:text-blue-400">Six Sigma Yellow Belt · Kennesaw</p>
+                        </div>
+                    </div>
+                    <div class="cert-card flex gap-3 items-center cursor-pointer group"
+                        onclick="openPdf('certificates/freshconnection-certificate.pdf','Fresh Connection VP Ops')">
+                        <div class="w-12 h-12 rounded-lg bg-white/5"><img src="images/logos/freshconnection_logo.jpg"
+                                class="p-1"></div>
+                        <div>
+                            <p class="font-semibold group-hover:text-blue-400">Fresh Connection · VP Operations</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills (progress bars animated) -->
+    <section id="skills" class="py-28">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 data-aos="fade-up" class="text-4xl md:text-5xl font-bold mb-4">Technical Skills</h2>
+            <div class="grid md:grid-cols-3 gap-8 mt-16">
+                <div data-aos="fade-up" class="glass-card p-8 rounded-3xl">
+                    <i data-lucide="truck" class="w-10 h-10 text-blue-400 mb-4 mx-auto"></i>
+                    <h3 class="text-xl font-bold text-blue-300">Supply Chain</h3>
+                    <div class="mt-4 space-y-3 text-left">
+                        <div><span>Procurement</span>
+                            <div class="h-2 bg-white/10 rounded-full">
+                                <div class="h-full w-4/5 bg-gradient-to-r from-blue-500 to-blue-300 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div><span>MRP</span>
+                            <div class="h-2 bg-white/10 rounded-full">
+                                <div class="h-full w-3/4 bg-gradient-to-r from-blue-500 to-blue-300 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div><span>Supplier Risk</span>
+                            <div class="h-2 bg-white/10">
+                                <div class="h-full w-4/5 bg-gradient-to-r from-blue-500 to-blue-300"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="80" class="glass-card p-8 rounded-3xl">
+                    <i data-lucide="bar-chart-3" class="w-10 h-10 text-purple-400 mb-4 mx-auto"></i>
+                    <h3 class="text-xl font-bold text-purple-300">Data & Analytics</h3>
+                    <div class="mt-4 space-y-3 text-left">
+                        <div><span>Python (Pandas)</span>
+                            <div class="h-2 bg-white/10">
+                                <div class="h-full w-4/5 bg-purple-500 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div><span>SQL</span>
+                            <div class="h-2 bg-white/10">
+                                <div class="h-full w-3/4 bg-purple-500"></div>
+                            </div>
+                        </div>
+                        <div><span>Power BI</span>
+                            <div class="h-2 bg-white/10">
+                                <div class="h-full w-4/5 bg-purple-500"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="160" class="glass-card p-8 rounded-3xl">
+                    <i data-lucide="settings" class="w-10 h-10 text-pink-400 mb-4 mx-auto"></i>
+                    <h3 class="text-xl font-bold text-pink-300">Industrial Eng.</h3>
+                    <div class="mt-4 space-y-3 text-left">
+                        <div><span>Lean / Six Sigma</span>
+                            <div class="h-2 bg-white/10">
+                                <div class="h-full w-4/5 bg-pink-500 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div><span>TPM, AMDEC</span>
+                            <div class="h-2 bg-white/10">
+                                <div class="h-full w-3/4 bg-pink-500"></div>
+                            </div>
+                        </div>
+                        <div><span>VSM, SMED</span>
+                            <div class="h-2 bg-white/10">
+                                <div class="h-full w-4/5 bg-pink-500"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects with logos & hover zoom -->
+    <section id="projects" class="py-28 bg-black/20">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 data-aos="fade-up" class="text-4xl md:text-5xl font-bold text-center mb-4">Featured Projects</h2>
+            <div class="grid md:grid-cols-3 gap-8 mt-16">
+                <div data-aos="zoom-in" class="glass-card rounded-2xl overflow-hidden group tilt-hover">
+                    <div
+                        class="h-48 bg-gradient-to-br from-indigo-600 to-blue-600 flex items-center justify-center relative">
+                        <div class="w-20 h-20 rounded-full bg-white flex items-center justify-center"><img
+                                src="images/logos/automed-logo.png" class="w-16 object-contain"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg mb-2">PLM – AutoMed Dispenser</h3>
+                        <p class="text-sm text-gray-400">User requirements, feasibility, risk analysis.</p>
+                    </div>
+                </div>
+                <div data-aos="zoom-in" data-aos-delay="80"
+                    class="glass-card rounded-2xl overflow-hidden group tilt-hover">
+                    <div class="h-48 bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center">
+                        <div class="w-20 h-20 rounded-full bg-white flex items-center justify-center"><img
+                                src="images/logos/te-connectivity-logo.png" class="w-16 object-contain"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg">Fresh Connection – VP Ops</h3>
+                        <p class="text-sm text-gray-400">End-to-end supply chain simulation.</p>
+                    </div>
+                </div>
+                <div data-aos="zoom-in" data-aos-delay="160"
+                    class="glass-card rounded-2xl overflow-hidden group tilt-hover">
+                    <div class="h-48 bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center">
+                        <div class="w-20 h-20 rounded-full bg-white flex items-center justify-center"><img
+                                src="images/logos/deloitte-logo.png" class="w-16 object-contain"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg">ASCM Case Competition</h3>
+                        <p class="text-sm text-gray-400">Supplier risk (TOPSIS), TPOI, Lean.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities (glass gallery) -->
+    <section id="activities" class="py-28">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 data-aos="fade-up" class="text-4xl font-bold text-center mb-4">Activities & Events</h2>
+            <div class="grid md:grid-cols-2 gap-8 mt-12">
+                <div data-aos="fade-up" class="glass-card rounded-2xl p-5">
+                    <div class="grid grid-cols-2 gap-2 h-40 mb-3"><img src="images/activities/forum-1.jpg"
+                            class="object-cover rounded"><img src="images/activities/forum-2.jpg"
+                            class="object-cover rounded"></div>
+                    <h3 class="font-bold">Forum Entreprises ENSAM</h3>
+                </div>
+                <div data-aos="fade-up" class="glass-card rounded-2xl p-5">
+                    <div class="grid grid-cols-2 gap-2 h-40"><img src="images/activities/industrial-1.jpeg"
+                            class="object-cover rounded row-span-2"><img src="images/activities/industrial-2.jpeg"><img
+                            src="images/activities/industrial-3.jpeg"></div>
+                    <h3 class="font-bold mt-3">Industrial Day ENSA 2024</h3>
+                </div>
+                <div data-aos="fade-up" class="glass-card rounded-2xl p-5">
+                    <div class="grid grid-cols-2 gap-2 h-40"><img src="images/activities/wam-1.jpg"
+                            class="object-cover rounded row-span-2"><img src="images/activities/wam-2.jpg"><img
+                            src="images/activities/wam-3.jpg"></div>
+                    <h3 class="font-bold">WAM Morocco 2026</h3>
+                </div>
+                <div data-aos="fade-up" class="glass-card rounded-2xl p-5">
+                    <div class="grid grid-cols-2 gap-2 h-40"><img src="images/activities/agriwater-1.jpg"
+                            class="object-cover rounded"><img src="images/activities/agriwater-2.jpg"></div>
+                    <h3 class="font-bold">AGRIWATER 4.0 Conf</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact + CV glass -->
+    <section id="contact" class="py-28 bg-black/20">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 data-aos="fade-up" class="text-4xl font-bold text-center mb-12">Let's Connect</h2>
+            <div class="grid md:grid-cols-3 gap-6 mb-12">
+                <a href="mailto:redaalhili2001@gmail.com" data-aos="fade-up"
+                    class="glass-card p-6 rounded-2xl flex flex-col items-center gap-2 hover:border-blue-500/50"><i
+                        data-lucide="mail" class="w-8 h-8 text-blue-400"></i><span class="font-medium">Email</span><span
+                        class="text-sm text-gray-400">redaalhili2001</span></a>
+                <a href="https://linkedin.com/in/rida-alhili-042b90278" data-aos="fade-up" data-aos-delay="50"
+                    class="glass-card p-6 rounded-2xl flex flex-col items-center gap-2 hover:border-purple-500/50"><i
+                        data-lucide="linkedin" class="w-8 h-8 text-purple-400"></i><span>LinkedIn</span><span
+                        class="text-sm text-gray-400">rida-alhili</span></a>
+                <div data-aos="fade-up" data-aos-delay="100"
+                    class="glass-card p-6 rounded-2xl flex flex-col items-center gap-2"><i data-lucide="phone"
+                        class="w-8 h-8 text-pink-400"></i><span>Phone</span><span class="text-sm text-gray-400">+212 684
+                        267 918</span></div>
+            </div>
+            <div data-aos="fade-up" class="glass-card p-8 rounded-3xl">
+                <h3 class="text-2xl font-bold text-center mb-6">Download Resume</h3>
+                <div class="flex flex-col md:flex-row gap-4 justify-center">
+                    <a href="cv-english.pdf" download
+                        class="flex-1 flex items-center gap-4 bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4 rounded-2xl hover:shadow-xl"><i
+                            data-lucide="file-text"></i><span class="font-bold">CV English</span><span
+                            class="ml-auto text-sm">PDF</span></a>
+                    <a href="cv-french.pdf" download
+                        class="flex-1 flex items-center gap-4 bg-gradient-to-r from-purple-600 to-purple-700 px-6 py-4 rounded-2xl hover:shadow-xl"><i
+                            data-lucide="file-text"></i><span class="font-bold">CV Français</span><span
+                            class="ml-auto text-sm">PDF</span></a>
+                </div>
+            </div>
+            <p class="text-center text-gray-500 text-sm mt-12">© 2026 Rida Alhili · Casablanca–Settat</p>
+        </div>
+    </section>
+
+    <!-- AOS + lucide + scripts -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true, offset: 30 });
+        lucide.createIcons();
+
+        // typewriter
+        const texts = ['Supply Chain & Operations', 'Lean & TPM Specialist', 'Data-Driven Engineer', 'Industrial Engineering Student'];
+        let i = 0, j = 0, isDel = false; const el = document.getElementById('typing-text');
+        function typewriter() {
+            const cur = texts[i];
+            if (isDel) {
+                el.textContent = cur.substring(0, j - 1);
+                j--;
+            } else {
+                el.textContent = cur.substring(0, j + 1);
+                j++;
+            }
+            if (!isDel && j === cur.length) { isDel = true; setTimeout(typewriter, 1500); return; }
+            else if (isDel && j === 0) { isDel = false; i = (i + 1) % texts.length; }
+            setTimeout(typewriter, isDel ? 40 : 80);
+        }
+        typewriter();
+
+        // mobile menu
+        const menuBtn = document.getElementById('menuBtn'), mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('active'); });
+        document.querySelectorAll('#mobileMenu a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('active')));
+
+        // pdf modal
+        function openPdf(url, title) { document.getElementById('pdfViewer').src = url; document.getElementById('pdfTitle').innerText = title; document.getElementById('pdfModal').classList.add('flex'); document.getElementById('pdfModal').classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+        function closePdf() { document.getElementById('pdfModal').classList.remove('flex'); document.getElementById('pdfModal').classList.add('hidden'); document.body.style.overflow = 'auto'; }
+
+        // smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', function (e) { e.preventDefault(); document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' }); }));
+    </script>
+</body>
+
+</html>

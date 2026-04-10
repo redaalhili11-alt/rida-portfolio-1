@@ -1,0 +1,13 @@
+{
+  "name": "rida-portfolio",
+  "version": "1.0.0",
+  "description": "Professional Portfolio",
+  "main": "index.html",
+  "scripts": {
+    "build:css": "tailwindcss -i ./input.css -o ./dist/tailwind.css --minify",
+    "watch:css": "tailwindcss -i ./input.css -o ./dist/tailwind.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^4.2.2"
+  }
+}
