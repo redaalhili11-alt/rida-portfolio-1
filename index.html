@@ -9,7 +9,7 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    
+
     <!-- GSAP & Lenis -->
     <script src="https://unpkg.com/lenis@1.1.2/dist/lenis.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -324,54 +324,92 @@
                 max-width: 85vw;
             }
         }
-    
+
         /* --- PRO MAX UI UPGRADES --- */
         /* Lenis Smooth Scroll */
-        html.lenis, html.lenis body { height: auto; width: 100vw; overflow-x: hidden; }
-        .lenis.lenis-smooth { scroll-behavior: auto !important; }
-        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
-        .lenis.lenis-stopped { overflow: hidden; }
-        .lenis.lenis-smooth iframe { pointer-events: none; }
+        html.lenis,
+        html.lenis body {
+            height: auto;
+            width: 100vw;
+            overflow-x: hidden;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+
+        .lenis.lenis-smooth iframe {
+            pointer-events: none;
+        }
 
         /* Custom Cursor */
         @media (pointer: fine) {
-            body { cursor: none; }
-            a, button, .cursor-pointer, .glass-card { cursor: none !important; }
+            body {
+                cursor: none;
+            }
+
+            a,
+            button,
+            .cursor-pointer,
+            .glass-card {
+                cursor: none !important;
+            }
         }
 
-        #custom-cursor-dot, #custom-cursor {
+        #custom-cursor-dot,
+        #custom-cursor {
             position: fixed;
-            top: 0; left: 0;
+            top: 0;
+            left: 0;
             border-radius: 50%;
             pointer-events: none;
             z-index: 9999;
             transform: translate(-50%, -50%);
         }
+
         #custom-cursor-dot {
-            width: 8px; height: 8px;
-            background-color: #3b82f6; /* primary */
+            width: 8px;
+            height: 8px;
+            background-color: #3b82f6;
+            /* primary */
             transition: width 0.3s, height 0.3s, background-color 0.3s;
         }
+
         #custom-cursor {
-            width: 40px; height: 40px;
+            width: 40px;
+            height: 40px;
             border: 1px solid rgba(59, 130, 246, 0.5);
             transition: width 0.3s, height 0.3s, border-color 0.3s, border-width 0.3s;
         }
-        
+
         /* Cursor Hover States */
         body.cursor-hover-link #custom-cursor-dot {
-            width: 12px; height: 12px;
+            width: 12px;
+            height: 12px;
             background-color: #ec4899;
         }
+
         body.cursor-hover-link #custom-cursor {
-            width: 60px; height: 60px;
+            width: 60px;
+            height: 60px;
             border-color: rgba(236, 72, 153, 0.5);
         }
 
         /* Noise Overlay */
         .noise-overlay {
             position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
             pointer-events: none;
             z-index: 9998;
             opacity: 0.03;
@@ -379,30 +417,42 @@
         }
 
         /* Spotlight Glass Card */
-        .glass-card, .cert-card {
+        .glass-card,
+        .cert-card {
             position: relative;
-            overflow: hidden; /* Keep glow inside */
+            overflow: hidden;
+            /* Keep glow inside */
         }
-        .glass-card::before, .cert-card::before {
+
+        .glass-card::before,
+        .cert-card::before {
             content: '';
             position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
             background: radial-gradient(600px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(139, 92, 246, 0.15), transparent 40%);
             z-index: 0;
             pointer-events: none;
             opacity: 0;
             transition: opacity 0.5s ease;
         }
-        .glass-card:hover::before, .cert-card:hover::before {
+
+        .glass-card:hover::before,
+        .cert-card:hover::before {
             opacity: 1;
         }
+
         /* Ensure content stays above the glow */
-        .glass-card > *, .cert-card > * {
+        .glass-card>*,
+        .cert-card>* {
             position: relative;
             z-index: 1;
         }
+
         /* --- END PRO MAX UI UPGRADES --- */
-</style>
+    </style>
 </head>
 
 <body class="antialiased selection:bg-blue-500 selection:text-white">
@@ -1830,47 +1880,6 @@
             </div>
         </div>
 
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 mt-8">
-            <div class="glass-card p-10 rounded-3xl border border-white/10" data-aos="fade-up">
-                <div class="text-center mb-8">
-                    <h3 class="text-2xl font-bold mb-2">My Resume</h3>
-                    <p class="text-gray-400">Preview or download — choose your preferred version</p>
-                </div>
-                <div class="grid md:grid-cols-2 gap-6">
-                    <!-- CV English -->
-                    <div class="flex flex-col gap-3">
-                        <button onclick="openPdf('cv-english.pdf', 'CV English')"
-                            class="group relative overflow-hidden bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white px-8 py-5 rounded-2xl font-bold transition-all transform hover:scale-105 flex items-center justify-center gap-3 shadow-lg shadow-blue-900/50 w-full">
-                            <div
-                                class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                            </div>
-                            <i data-lucide="eye" class="w-6 h-6 relative z-10"></i>
-                            <span class="relative z-10 text-lg">Preview CV English</span>
-                        </button>
-                        <a href="cv-english.pdf" download
-                            class="flex items-center justify-center gap-2 text-sm text-blue-400 hover:text-blue-300 transition-colors py-2 border border-blue-500/20 rounded-xl hover:bg-blue-500/10">
-                            <i data-lucide="download" class="w-4 h-4"></i> Download PDF
-                        </a>
-                    </div>
-
-                    <!-- CV Français -->
-                    <div class="flex flex-col gap-3">
-                        <button onclick="openPdf('cv-french.pdf', 'CV Français')"
-                            class="group relative overflow-hidden bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-500 hover:to-purple-600 text-white px-8 py-5 rounded-2xl font-bold transition-all transform hover:scale-105 flex items-center justify-center gap-3 shadow-lg shadow-purple-900/50 w-full">
-                            <div
-                                class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                            </div>
-                            <i data-lucide="eye" class="w-6 h-6 relative z-10"></i>
-                            <span class="relative z-10 text-lg">Preview CV Français</span>
-                        </button>
-                        <a href="cv-french.pdf" download
-                            class="flex items-center justify-center gap-2 text-sm text-purple-400 hover:text-purple-300 transition-colors py-2 border border-purple-500/20 rounded-xl hover:bg-purple-500/10">
-                            <i data-lucide="download" class="w-4 h-4"></i> Télécharger PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
 
         <div class="mt-16 text-center text-gray-600 text-sm">
             <p>© 2026 Rida Alhili. All rights reserved.</p>
@@ -2229,7 +2238,7 @@
             if (window.matchMedia("(pointer: fine)").matches) {
                 const cursor = document.getElementById("custom-cursor");
                 const cursorDot = document.getElementById("custom-cursor-dot");
-                
+
                 let mouseX = window.innerWidth / 2;
                 let mouseY = window.innerHeight / 2;
                 let cursorX = mouseX;
@@ -2244,7 +2253,7 @@
 
                 // Animate outer ring smoothly
                 gsap.ticker.add(() => {
-                    const dt = 1.0 - Math.pow(1.0 - 0.2, gsap.ticker.deltaRatio()); 
+                    const dt = 1.0 - Math.pow(1.0 - 0.2, gsap.ticker.deltaRatio());
                     cursorX += (mouseX - cursorX) * dt;
                     cursorY += (mouseY - cursorY) * dt;
                     gsap.set(cursor, { x: cursorX, y: cursorY });
@@ -2277,7 +2286,7 @@
                     const rect = btn.getBoundingClientRect();
                     const x = e.clientX - rect.left - rect.width / 2;
                     const y = e.clientY - rect.top - rect.height / 2;
-                    
+
                     // Simple magnetic pull using GSAP
                     gsap.to(btn, {
                         x: x * 0.3,
