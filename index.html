@@ -9,6 +9,10 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
+    
+    <!-- GSAP & Lenis -->
+    <script src="https://unpkg.com/lenis@1.1.2/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <!-- Fonts -->
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
@@ -228,17 +232,32 @@
         /* Software Marquee */
         .marquee-container {
             display: flex;
-            overflow: hidden;
+            overflow-x: scroll;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: auto;
             user-select: none;
-            gap: 6rem;
             padding: 4rem 0;
             background: rgba(255, 255, 255, 0.02);
             border-top: 1px solid rgba(255, 255, 255, 0.05);
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-            -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
             position: relative;
             width: 100%;
+            cursor: grab;
+        }
+
+        .marquee-container:active {
+            cursor: grabbing;
+        }
+
+        .marquee-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .marquee-container {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
 
         .marquee-content {
@@ -247,8 +266,8 @@
             gap: 6rem;
             align-items: center;
             justify-content: space-around;
-            min-width: 100%;
-            animation: marquee-scroll 30s linear infinite;
+            min-width: max-content;
+            padding: 0 3rem;
         }
 
         .software-logo {
@@ -259,6 +278,7 @@
             object-fit: contain;
             pointer-events: auto;
             cursor: pointer;
+            flex-shrink: 0;
         }
 
         .software-logo:hover {
@@ -266,19 +286,132 @@
             transform: scale(1.15);
         }
 
-        @keyframes marquee-scroll {
-            0% {
-                transform: translateX(0);
-            }
+        /* Activities Horizontal Scroll */
+        .activities-scroll-container {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: scroll;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+            padding: 1rem 0.5rem 2rem;
+            cursor: grab;
+            mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+        }
 
-            100% {
-                transform: translateX(calc(-100% - 6rem));
+        .activities-scroll-container:active {
+            cursor: grabbing;
+        }
+
+        .activities-scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .activities-scroll-container {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .activity-card {
+            min-width: 340px;
+            max-width: 340px;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 640px) {
+            .activity-card {
+                min-width: 85vw;
+                max-width: 85vw;
             }
         }
-    </style>
+    
+        /* --- PRO MAX UI UPGRADES --- */
+        /* Lenis Smooth Scroll */
+        html.lenis, html.lenis body { height: auto; width: 100vw; overflow-x: hidden; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+        .lenis.lenis-smooth iframe { pointer-events: none; }
+
+        /* Custom Cursor */
+        @media (pointer: fine) {
+            body { cursor: none; }
+            a, button, .cursor-pointer, .glass-card { cursor: none !important; }
+        }
+
+        #custom-cursor-dot, #custom-cursor {
+            position: fixed;
+            top: 0; left: 0;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+        }
+        #custom-cursor-dot {
+            width: 8px; height: 8px;
+            background-color: #3b82f6; /* primary */
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+        }
+        #custom-cursor {
+            width: 40px; height: 40px;
+            border: 1px solid rgba(59, 130, 246, 0.5);
+            transition: width 0.3s, height 0.3s, border-color 0.3s, border-width 0.3s;
+        }
+        
+        /* Cursor Hover States */
+        body.cursor-hover-link #custom-cursor-dot {
+            width: 12px; height: 12px;
+            background-color: #ec4899;
+        }
+        body.cursor-hover-link #custom-cursor {
+            width: 60px; height: 60px;
+            border-color: rgba(236, 72, 153, 0.5);
+        }
+
+        /* Noise Overlay */
+        .noise-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.03;
+            background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+        }
+
+        /* Spotlight Glass Card */
+        .glass-card, .cert-card {
+            position: relative;
+            overflow: hidden; /* Keep glow inside */
+        }
+        .glass-card::before, .cert-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(600px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(139, 92, 246, 0.15), transparent 40%);
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .glass-card:hover::before, .cert-card:hover::before {
+            opacity: 1;
+        }
+        /* Ensure content stays above the glow */
+        .glass-card > *, .cert-card > * {
+            position: relative;
+            z-index: 1;
+        }
+        /* --- END PRO MAX UI UPGRADES --- */
+</style>
 </head>
 
 <body class="antialiased selection:bg-blue-500 selection:text-white">
+
+    <!-- Pro Max UI Elements -->
+    <div class="noise-overlay"></div>
+    <div id="custom-cursor"></div>
+    <div id="custom-cursor-dot"></div>
+
 
     <!-- Three.js Background -->
     <div id="canvas-container"></div>
@@ -306,6 +439,12 @@
                             class="nav-link text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition-colors">Projects</a>
                         <a href="#contact"
                             class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white px-6 py-2.5 rounded-full text-sm font-medium transition-all transform hover:scale-105 shadow-lg shadow-blue-500/25">Contact</a>
+                        <div class="flex items-center rounded-full border border-white/20 overflow-hidden ml-2"
+                            style="background:rgba(255,255,255,0.05)">
+                            <span class="px-3 py-1.5 bg-white text-black text-xs font-extrabold">EN</span>
+                            <a href="index-fr.html"
+                                class="px-3 py-1.5 text-gray-400 hover:text-white text-xs font-bold transition-colors">FR</a>
+                        </div>
                     </div>
                 </div>
 
@@ -359,17 +498,22 @@
                     </h1>
 
                     <div class="text-xl md:text-2xl text-gray-400 mb-8 h-10 font-light">
-                        <span id="typing-text"></span><span class="cursor">&nbsp;</span>
+                        <span class="text-white font-semibold">Industrial Engineer</span> | Supply Chain & Operations
                     </div>
 
-                    <p
+                    <div
                         class="text-gray-400 max-w-xl mb-10 text-lg leading-relaxed glass p-6 rounded-2xl border-l-4 border-blue-500">
-                        Final-year Industrial Engineering student at <span class="text-white font-semibold">ENSA
-                            Agadir</span>, specializing in
-                        <span class="text-blue-400">Supply Chain</span>,
-                        <span class="text-purple-400">Operational Excellence</span>, and
-                        <span class="text-pink-400">Process Optimization</span>.
-                    </p>
+                        <p class="mb-4">Driving operational excellence and supply chain efficiency through data-driven
+                            methodologies and structured problem-solving.</p>
+                        <ul class="space-y-2 text-sm text-gray-300">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle"
+                                    class="w-4 h-4 text-blue-400"></i> Process Optimization (Lean, TPM)</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle"
+                                    class="w-4 h-4 text-purple-400"></i> Data Analysis & Automation</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle"
+                                    class="w-4 h-4 text-pink-400"></i> Supply Chain & Logistics Performance</li>
+                        </ul>
+                    </div>
 
                     <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
                         <a href="#experience"
@@ -404,10 +548,7 @@
                             ✉️
                         </a>
 
-                        <a href="tel:+212684267918"
-                            class="p-3 glass rounded-full hover:bg-pink-600/20 hover:text-pink-400 transition-all hover:scale-110">
-                            📞
-                        </a>
+
                     </div>
                 </div>
 
@@ -475,13 +616,13 @@
                             class="text-gradient">Future</span> of Operations</h3>
 
                     <div class="space-y-6 text-gray-400 text-lg leading-relaxed">
-                        <p>I am a final-year Industrial Engineering student at the <span
-                                class="text-white font-semibold">École nationale des sciences appliquées
-                                d'Agadir</span>, specializing in Supply Chain Management, Operational Excellence, and
-                            process optimization.</p>
-                        <p>Passionate about building efficient and resilient systems, I rely on a <span
-                                class="text-blue-400">data-driven mindset</span>, <span class="text-purple-400">Lean
-                                methodologies</span>, and a systemic vision of industrial operations.</p>
+                        <p>I am an Industrial Engineer specializing in Supply Chain Management, Operations Optimization,
+                            and Industrial Performance. I focus on bridging the gap between highly technical engineering
+                            concepts and broader business objectives.</p>
+                        <p>With a strong foundation in process optimization and supply chain mechanics, I leverage <span
+                                class="text-blue-400">data analysis</span>, <span class="text-purple-400">advanced
+                                automation</span>, and <span class="text-pink-400">Lean methodologies</span> to solve
+                            complex problems and deliver measurable operational improvements.</p>
                     </div>
 
                     <div class="mt-8 grid grid-cols-2 gap-4">
@@ -515,6 +656,157 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Value Proposition Section -->
+    <section id="value" class="py-24 bg-black/20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16">
+                <!-- What I Deliver -->
+                <div data-aos="fade-right">
+                    <h2 class="text-sm font-bold text-blue-500 tracking-widest uppercase mb-2">My Value</h2>
+                    <h3 class="text-3xl font-bold font-display mb-8">What I Deliver</h3>
+                    <div class="space-y-4">
+                        <div class="glass p-6 rounded-xl border-l-4 border-blue-500 hover:bg-white/5 transition-colors">
+                            <h4 class="text-xl font-bold text-white mb-2 flex items-center gap-3"><i
+                                    data-lucide="trending-up" class="w-5 h-5 text-blue-400"></i> Measurable Efficiency
+                                Improvements</h4>
+                            <p class="text-gray-400 text-sm">Driving down downtime, identifying bottlenecks, and
+                                optimizing continuous material flows to maximize output.</p>
+                        </div>
+                        <div
+                            class="glass p-6 rounded-xl border-l-4 border-purple-500 hover:bg-white/5 transition-colors">
+                            <h4 class="text-xl font-bold text-white mb-2 flex items-center gap-3"><i
+                                    data-lucide="database" class="w-5 h-5 text-purple-400"></i> Data-Driven Decision
+                                Making</h4>
+                            <p class="text-gray-400 text-sm">Translating raw operational datasets into actionable
+                                insights, robust dashboards, and predictive scenarios.</p>
+                        </div>
+                        <div class="glass p-6 rounded-xl border-l-4 border-pink-500 hover:bg-white/5 transition-colors">
+                            <h4 class="text-xl font-bold text-white mb-2 flex items-center gap-3"><i
+                                    data-lucide="git-merge" class="w-5 h-5 text-pink-400"></i> Structured
+                                Problem-Solving</h4>
+                            <p class="text-gray-400 text-sm">Deploying rigorous Lean methodologies (DMAIC, PDCA) to
+                                permanently resolve complex operational challenges.</p>
+                        </div>
+                        <div
+                            class="glass p-6 rounded-xl border-l-4 border-green-500 hover:bg-white/5 transition-colors">
+                            <h4 class="text-xl font-bold text-white mb-2 flex items-center gap-3"><i
+                                    data-lucide="factory" class="w-5 h-5 text-green-400"></i> Optimization of Industrial
+                                Processes</h4>
+                            <p class="text-gray-400 text-sm">Enhancing overall equipment effectiveness (OEE) and
+                                streamlining cross-functional supply chain interactions.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Achievements -->
+                <div data-aos="fade-left">
+                    <h2 class="text-sm font-bold text-purple-500 tracking-widest uppercase mb-2">Impact</h2>
+                    <h3 class="text-3xl font-bold font-display mb-8">Key Achievements</h3>
+
+                    <div class="glass-card p-8 rounded-2xl h-full border border-gray-800">
+                        <ul class="space-y-6">
+                            <li class="flex items-start gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center flex-shrink-0 mt-1">
+                                    <span class="text-blue-400 font-bold text-xl">1</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-white">Streamlined Maintenance Processes</h4>
+                                    <p class="text-gray-400 mt-1">Engineered predictive performance dashboards directly
+                                        tracking fleet reliability across maintenance cycles, minimizing blind-spots.
+                                    </p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-purple-500/10 flex items-center justify-center flex-shrink-0 mt-1">
+                                    <span class="text-purple-400 font-bold text-xl">2</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-white">TPM Productivity Gains</h4>
+                                    <p class="text-gray-400 mt-1">Conducted extensive losses analysis using AMDEC to
+                                        isolate critical capacity bottlenecks, paving the way for increased OEE metrics.
+                                    </p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-pink-500/10 flex items-center justify-center flex-shrink-0 mt-1">
+                                    <span class="text-pink-400 font-bold text-xl">3</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-white">Maintenance Cycle Optimization</h4>
+                                    <p class="text-gray-400 mt-1">Restructured control schedules for critical
+                                        operational systems leveraging rigorous PDCA loops, leading to tighter quality
+                                        controls.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-green-500/10 flex items-center justify-center flex-shrink-0 mt-1">
+                                    <span class="text-green-400 font-bold text-xl">4</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-white">Cross-Functional Coordination</h4>
+                                    <p class="text-gray-400 mt-1">Synchronized complex material workflows spanning
+                                        procurement, planning, and manufacturing to resolve delays.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Software Marquee Section -->
+    <section class="py-12 overflow-hidden">
+        <div class="marquee-container" data-aos="fade-up" data-aos-delay="300">
+            <div class="marquee-content">
+                <img src="images/barre/sap-se-logo-sap-erp-sap-s-4hana-sap-bpc-business-6770cbeda9a45e557ac4fcda3a121d4f.png"
+                    alt="SAP" class="software-logo">
+                <img src="images/barre/microsoft-excel-microsoft-project-logo-microsoft-word-excel-296cf236974c81172f7c3c489f616245.png"
+                    alt="Excel" class="software-logo">
+                <img src="images/barre/python-logo-clojure-javascript-9-af1dd70ea3def5fb0824ee7e80b5c558.png"
+                    alt="Python" class="software-logo">
+                <img src="images/barre/mysql-logo-1.png" alt="MySQL" class="software-logo">
+                <img src="images/barre/arena%20logo.png" alt="Arena" class="software-logo">
+                <img src="images/barre/catia%20logo.png" alt="CATIA" class="software-logo">
+                <img src="images/barre/matlab%20logo.png" alt="MATLAB" class="software-logo">
+                <img src="images/barre/cpp.png" alt="C++" class="software-logo">
+                <img src="images/barre/java.png" alt="Java" class="software-logo">
+                <img src="images/barre/microsoft_power_automate_logo.png" alt="Power Automate" class="software-logo">
+                <img src="images/barre/streamlit-seeklogo.png" alt="Streamlit" class="software-logo">
+                <img src="images/barre/o3k6oqe4dllgms7sikp79ohmun.png" alt="Tool" class="software-logo">
+                <img src="images/barre/6a702ee709a550c02b87f386d0c7795a.png" alt="Tool" class="software-logo">
+                <img src="images/barre/a6d45cf0d232ae08d63731ff5b3b2df1.png" alt="Tool" class="software-logo">
+                <img src="images/barre/pngegg.png" alt="Tool" class="software-logo">
+            </div>
+            <!-- Duplicate for seamless looping -->
+            <div class="marquee-content" aria-hidden="true">
+                <img src="images/barre/sap-se-logo-sap-erp-sap-s-4hana-sap-bpc-business-6770cbeda9a45e557ac4fcda3a121d4f.png"
+                    alt="SAP" class="software-logo">
+                <img src="images/barre/microsoft-excel-microsoft-project-logo-microsoft-word-excel-296cf236974c81172f7c3c489f616245.png"
+                    alt="Excel" class="software-logo">
+                <img src="images/barre/python-logo-clojure-javascript-9-af1dd70ea3def5fb0824ee7e80b5c558.png"
+                    alt="Python" class="software-logo">
+                <img src="images/barre/mysql-logo-1.png" alt="MySQL" class="software-logo">
+                <img src="images/barre/arena%20logo.png" alt="Arena" class="software-logo">
+                <img src="images/barre/catia%20logo.png" alt="CATIA" class="software-logo">
+                <img src="images/barre/matlab%20logo.png" alt="MATLAB" class="software-logo">
+                <img src="images/barre/cpp.png" alt="C++" class="software-logo">
+                <img src="images/barre/java.png" alt="Java" class="software-logo">
+                <img src="images/barre/microsoft_power_automate_logo.png" alt="Power Automate" class="software-logo">
+                <img src="images/barre/streamlit-seeklogo.png" alt="Streamlit" class="software-logo">
+                <img src="images/barre/o3k6oqe4dllgms7sikp79ohmun.png" alt="Tool" class="software-logo">
+                <img src="images/barre/6a702ee709a550c02b87f386d0c7795a.png" alt="Tool" class="software-logo">
+                <img src="images/barre/a6d45cf0d232ae08d63731ff5b3b2df1.png" alt="Tool" class="software-logo">
+                <img src="images/barre/pngegg.png" alt="Tool" class="software-logo">
             </div>
         </div>
     </section>
@@ -760,52 +1052,9 @@
         </div>
     </section>
 
-    <!-- Software Marquee Section -->
-    <section class="py-12 overflow-hidden">
-        <div class="marquee-container" data-aos="fade-up" data-aos-delay="300">
-            <div class="marquee-content">
-                <img src="images/barre/sap-se-logo-sap-erp-sap-s-4hana-sap-bpc-business-6770cbeda9a45e557ac4fcda3a121d4f.png"
-                    alt="SAP" class="software-logo">
-                <img src="images/barre/microsoft-excel-microsoft-project-logo-microsoft-word-excel-296cf236974c81172f7c3c489f616245.png"
-                    alt="Excel" class="software-logo">
-                <img src="images/barre/python-logo-clojure-javascript-9-af1dd70ea3def5fb0824ee7e80b5c558.png"
-                    alt="Python" class="software-logo">
-                <img src="images/barre/mysql-logo-1.png" alt="MySQL" class="software-logo">
-                <img src="images/barre/arena%20logo.png" alt="Arena" class="software-logo">
-                <img src="images/barre/catia%20logo.png" alt="CATIA" class="software-logo">
-                <img src="images/barre/matlab%20logo.png" alt="MATLAB" class="software-logo">
-                <img src="images/barre/cpp.png" alt="C++" class="software-logo">
-                <img src="images/barre/java.png" alt="Java" class="software-logo">
-                <img src="images/barre/microsoft_power_automate_logo.png" alt="Power Automate" class="software-logo">
-                <img src="images/barre/streamlit-seeklogo.png" alt="Streamlit" class="software-logo">
-                <img src="images/barre/o3k6oqe4dllgms7sikp79ohmun.png" alt="Tool" class="software-logo">
-                <img src="images/barre/6a702ee709a550c02b87f386d0c7795a.png" alt="Tool" class="software-logo">
-                <img src="images/barre/a6d45cf0d232ae08d63731ff5b3b2df1.png" alt="Tool" class="software-logo">
-                <img src="images/barre/pngegg.png" alt="Tool" class="software-logo">
-            </div>
-            <!-- Duplicate for seamless looping -->
-            <div class="marquee-content" aria-hidden="true">
-                <img src="images/barre/sap-se-logo-sap-erp-sap-s-4hana-sap-bpc-business-6770cbeda9a45e557ac4fcda3a121d4f.png"
-                    alt="SAP" class="software-logo">
-                <img src="images/barre/microsoft-excel-microsoft-project-logo-microsoft-word-excel-296cf236974c81172f7c3c489f616245.png"
-                    alt="Excel" class="software-logo">
-                <img src="images/barre/python-logo-clojure-javascript-9-af1dd70ea3def5fb0824ee7e80b5c558.png"
-                    alt="Python" class="software-logo">
-                <img src="images/barre/mysql-logo-1.png" alt="MySQL" class="software-logo">
-                <img src="images/barre/arena%20logo.png" alt="Arena" class="software-logo">
-                <img src="images/barre/catia%20logo.png" alt="CATIA" class="software-logo">
-                <img src="images/barre/matlab%20logo.png" alt="MATLAB" class="software-logo">
-                <img src="images/barre/cpp.png" alt="C++" class="software-logo">
-                <img src="images/barre/java.png" alt="Java" class="software-logo">
-                <img src="images/barre/microsoft_power_automate_logo.png" alt="Power Automate" class="software-logo">
-                <img src="images/barre/streamlit-seeklogo.png" alt="Streamlit" class="software-logo">
-                <img src="images/barre/o3k6oqe4dllgms7sikp79ohmun.png" alt="Tool" class="software-logo">
-                <img src="images/barre/6a702ee709a550c02b87f386d0c7795a.png" alt="Tool" class="software-logo">
-                <img src="images/barre/a6d45cf0d232ae08d63731ff5b3b2df1.png" alt="Tool" class="software-logo">
-                <img src="images/barre/pngegg.png" alt="Tool" class="software-logo">
-            </div>
-        </div>
-    </section>
+
+
+
 
     <!-- Education & Certifications -->
     <section class="py-24 bg-black/20">
@@ -817,28 +1066,106 @@
                         <i data-lucide="graduation-cap" class="w-6 h-6 text-blue-400"></i> Education
                     </h3>
                     <div class="glass-card p-8 rounded-2xl hover:border-blue-500/50 transition-all group">
+
+                        <!-- Header row: logo + degree info -->
                         <div class="flex items-start gap-6 mb-6">
                             <div
                                 class="w-20 h-20 rounded-2xl bg-white flex items-center justify-center flex-shrink-0 overflow-hidden shadow-lg group-hover:scale-110 transition-transform">
-                                <img src="images/logos/ensa-logo.jpg" alt="ENSA Agadir"
+                                <img src="images/logos/ensa-logo.jpg" alt="Engineering School"
                                     class="w-full h-full object-contain p-2"
-                                    onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-gray-400 text-xs font-bold\'>ENSA</span>'">
+                                    onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-gray-400 text-xs font-bold\'>ENG</span>'">
                             </div>
                             <div class="flex-1">
                                 <h4 class="text-2xl font-bold text-white mb-1">Diplôme d'Ingénieur</h4>
-                                <p class="text-blue-400 font-medium text-lg">Industrial Engineering</p>
-                                <p class="text-gray-400 mt-2">École nationale des sciences appliquées d'Agadir</p>
+                                <p class="text-blue-400 font-semibold text-lg">Industrial Engineering</p>
+                                <div class="flex items-center gap-3 mt-2">
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-blue-500/15 text-blue-300 text-xs border border-blue-500/25">5-Year
+                                        Program</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-green-500/15 text-green-300 text-xs border border-green-500/25">Expected
+                                        2026</span>
+                                </div>
                             </div>
                         </div>
-                        <div class="flex flex-wrap gap-3">
-                            <span
-                                class="px-4 py-2 bg-gray-800 rounded-full text-sm text-gray-300 border border-gray-700">Supply
-                                Chain</span>
-                            <span
-                                class="px-4 py-2 bg-gray-800 rounded-full text-sm text-gray-300 border border-gray-700">Operations</span>
-                            <span
-                                class="px-4 py-2 bg-gray-800 rounded-full text-sm text-gray-300 border border-gray-700">Lean</span>
+
+                        <!-- Divider -->
+                        <div class="border-t border-gray-700/60 my-5"></div>
+
+                        <!-- Core Courses Grid -->
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-4">Key Subjects by Domain
+                        </p>
+                        <div class="grid grid-cols-2 gap-3 mb-6">
+                            <!-- Supply Chain -->
+                            <div class="bg-blue-500/5 border border-blue-500/20 rounded-xl p-4">
+                                <p class="text-blue-400 font-bold text-sm mb-2 flex items-center gap-2"><i
+                                        data-lucide="truck" class="w-4 h-4"></i> Supply Chain</p>
+                                <ul class="space-y-1 text-gray-400 text-xs">
+                                    <li>• Logistics & Transportation</li>
+                                    <li>• Procurement & Purchasing</li>
+                                    <li>• Inventory Management</li>
+                                    <li>• S&OP / MRP / MPS</li>
+                                </ul>
+                            </div>
+                            <!-- Industrial Engineering -->
+                            <div class="bg-purple-500/5 border border-purple-500/20 rounded-xl p-4">
+                                <p class="text-purple-400 font-bold text-sm mb-2 flex items-center gap-2"><i
+                                        data-lucide="settings" class="w-4 h-4"></i> IE & Operations</p>
+                                <ul class="space-y-1 text-gray-400 text-xs">
+                                    <li>• Lean Manufacturing</li>
+                                    <li>• TPM / SMED / 5S</li>
+                                    <li>• Facility Layout & Design</li>
+                                    <li>• Quality Management (AMDEC)</li>
+                                </ul>
+                            </div>
+                            <!-- Data & Digital -->
+                            <div class="bg-pink-500/5 border border-pink-500/20 rounded-xl p-4">
+                                <p class="text-pink-400 font-bold text-sm mb-2 flex items-center gap-2"><i
+                                        data-lucide="bar-chart-3" class="w-4 h-4"></i> Data & Digital</p>
+                                <ul class="space-y-1 text-gray-400 text-xs">
+                                    <li>• Statistics & Data Analysis</li>
+                                    <li>• Python / SQL / Excel</li>
+                                    <li>• ERP Systems & Digital Tools</li>
+                                    <li>• Simulation (Arena)</li>
+                                </ul>
+                            </div>
+                            <!-- Engineering Core -->
+                            <div class="bg-green-500/5 border border-green-500/20 rounded-xl p-4">
+                                <p class="text-green-400 font-bold text-sm mb-2 flex items-center gap-2"><i
+                                        data-lucide="cpu" class="w-4 h-4"></i> Engineering Core</p>
+                                <ul class="space-y-1 text-gray-400 text-xs">
+                                    <li>• Industrial Project Management</li>
+                                    <li>• CAD / CATIA</li>
+                                    <li>• Reliability & Maintenance</li>
+                                    <li>• PLM & Systems Engineering</li>
+                                </ul>
+                            </div>
                         </div>
+
+                        <!-- Skills Tags -->
+                        <div class="border-t border-gray-700/60 mt-2 pt-4">
+                            <p class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-3">Academic
+                                Highlights</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-3 py-1 bg-blue-500/10 rounded-full text-xs text-blue-300 border border-blue-500/20">Supply
+                                    Chain Strategy</span>
+                                <span
+                                    class="px-3 py-1 bg-purple-500/10 rounded-full text-xs text-purple-300 border border-purple-500/20">Process
+                                    Optimization</span>
+                                <span
+                                    class="px-3 py-1 bg-pink-500/10 rounded-full text-xs text-pink-300 border border-pink-500/20">Data
+                                    Analytics</span>
+                                <span
+                                    class="px-3 py-1 bg-green-500/10 rounded-full text-xs text-green-300 border border-green-500/20">Lean
+                                    / Six Sigma</span>
+                                <span
+                                    class="px-3 py-1 bg-orange-500/10 rounded-full text-xs text-orange-300 border border-orange-500/20">PLM</span>
+                                <span
+                                    class="px-3 py-1 bg-cyan-500/10 rounded-full text-xs text-cyan-300 border border-cyan-500/20">Simulation</span>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
 
@@ -930,7 +1257,6 @@
                             </div>
                         </div>
 
-                        <!-- Fresh Connection -->
                         <div class="cert-card glass p-5 rounded-xl border border-gray-800 cursor-pointer flex items-center gap-4 group"
                             onclick="openPdf('certificates/freshconnection-certificate.pdf', 'The Fresh Connection - VP Operations')">
                             <div
@@ -949,6 +1275,64 @@
                                 <p class="text-sm text-gray-400">VP Operations Certificate</p>
                             </div>
                         </div>
+
+                        <!-- ALX Data Science — Featured / In Progress -->
+                        <div
+                            class="glass-card p-6 rounded-2xl border border-emerald-500/30 bg-emerald-500/5 relative overflow-hidden group hover:border-emerald-500/60 transition-all">
+                            <!-- Glow accent -->
+                            <div
+                                class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none">
+                            </div>
+
+                            <!-- In-Progress badge -->
+                            <div class="flex items-center justify-between mb-4">
+                                <span
+                                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold border border-emerald-500/30">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                    In Progress
+                                </span>
+                                <span class="text-xs text-gray-500">Mar 2026 — Apr 2027</span>
+                            </div>
+
+                            <!-- Logo + Title row -->
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-14 h-14 rounded-xl bg-white flex items-center justify-center flex-shrink-0 overflow-hidden shadow-md">
+                                    <img src="images/logos/alx-logo.png" alt="ALX Africa"
+                                        class="w-full h-full object-contain p-1.5"
+                                        onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-gray-800 text-xs font-extrabold\'>ALX</span>'">
+                                </div>
+                                <div class="flex-1">
+                                    <h4
+                                        class="font-bold text-white text-base mb-0.5 group-hover:text-emerald-400 transition-colors">
+                                        Data Science Program
+                                    </h4>
+                                    <p class="text-emerald-400 text-sm font-semibold">ALX Africa</p>
+                                    <p class="text-gray-400 text-xs mt-1.5">
+                                        <i data-lucide="award" class="w-3 h-3 inline mr-1 text-yellow-400"></i>
+                                        Sponsored by <span class="text-yellow-400 font-semibold">Mastercard
+                                            Foundation</span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Topics -->
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <span
+                                    class="px-2 py-0.5 bg-emerald-500/10 rounded-full text-xs text-emerald-300 border border-emerald-500/20">Machine
+                                    Learning</span>
+                                <span
+                                    class="px-2 py-0.5 bg-blue-500/10 rounded-full text-xs text-blue-300 border border-blue-500/20">Python
+                                    & SQL</span>
+                                <span
+                                    class="px-2 py-0.5 bg-purple-500/10 rounded-full text-xs text-purple-300 border border-purple-500/20">Data
+                                    Analytics</span>
+                                <span
+                                    class="px-2 py-0.5 bg-pink-500/10 rounded-full text-xs text-pink-300 border border-pink-500/20">AI
+                                    & Predictive Models</span>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>
@@ -963,7 +1347,8 @@
                 <h3 class="text-4xl md:text-5xl font-bold font-display">Technical Skills</h3>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-8">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Supply Chain -->
                 <div class="tilt-card glass-card p-8 rounded-2xl hover:border-blue-500/50 transition-all group"
                     data-tilt data-aos="fade-up" data-aos-delay="0">
@@ -972,94 +1357,109 @@
                             class="w-16 h-16 rounded-2xl bg-blue-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                             <i data-lucide="truck" class="w-8 h-8 text-blue-400"></i>
                         </div>
-                        <h3 class="text-2xl font-bold mb-6 text-blue-400">Supply Chain & Operations</h3>
-                        <ul class="space-y-4 text-gray-400">
-                            <li class="flex items-center gap-3 group-hover:translate-x-2 transition-transform">
-                                <i data-lucide="check" class="w-5 h-5 text-blue-500"></i>Procurement & Logistics
-                            </li>
-                            <li class="flex items-center gap-3 group-hover:translate-x-2 transition-transform delay-75">
-                                <i data-lucide="check" class="w-5 h-5 text-blue-500"></i>Planning & MRP
-                            </li>
-                            <li
-                                class="flex items-center gap-3 group-hover:translate-x-2 transition-transform delay-100">
-                                <i data-lucide="check" class="w-5 h-5 text-blue-500"></i>Supplier Risk Analysis
-                            </li>
-                            <li
-                                class="flex items-center gap-3 group-hover:translate-x-2 transition-transform delay-150">
-                                <i data-lucide="check" class="w-5 h-5 text-blue-500"></i>TCO Evaluation
-                            </li>
-                            <li
-                                class="flex items-center gap-3 group-hover:translate-x-2 transition-transform delay-200">
-                                <i data-lucide="check" class="w-5 h-5 text-blue-500"></i>Flow Optimization
-                            </li>
+                        <h3 class="text-xl font-bold mb-6 text-blue-400">Supply Chain & Operations</h3>
+                        <ul class="space-y-3 text-gray-400 text-sm">
+                            <li class="flex items-center gap-3"><i data-lucide="check"
+                                    class="w-4 h-4 text-blue-500"></i>End-to-End Logistics Planning</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check"
+                                    class="w-4 h-4 text-blue-500"></i>Procurement & Supplier Risk Analysis</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check"
+                                    class="w-4 h-4 text-blue-500"></i>Production Planning & MRP</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check"
+                                    class="w-4 h-4 text-blue-500"></i>Inventory & Flow Optimization</li>
                         </ul>
                     </div>
                 </div>
 
-                <!-- Data Analytics -->
+                <!-- Process Improvement -->
                 <div class="tilt-card glass-card p-8 rounded-2xl hover:border-purple-500/50 transition-all group"
                     data-tilt data-aos="fade-up" data-aos-delay="100">
                     <div class="tilt-content">
                         <div
                             class="w-16 h-16 rounded-2xl bg-purple-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                            <i data-lucide="bar-chart-3" class="w-8 h-8 text-purple-400"></i>
+                            <i data-lucide="settings" class="w-8 h-8 text-purple-400"></i>
                         </div>
-                        <h3 class="text-2xl font-bold mb-6 text-purple-400">Data & Analytics</h3>
-                        <ul class="space-y-4 text-gray-400">
-                            <li class="flex items-center gap-3 group-hover:translate-x-2 transition-transform">
-                                <i data-lucide="check" class="w-5 h-5 text-purple-500"></i>Python (Pandas, NumPy)
-                            </li>
-                            <li class="flex items-center gap-3 group-hover:translate-x-2 transition-transform delay-75">
-                                <i data-lucide="check" class="w-5 h-5 text-purple-500"></i>SQL
-                            </li>
-                            <li
-                                class="flex items-center gap-3 group-hover:translate-x-2 transition-transform delay-100">
-                                <i data-lucide="check" class="w-5 h-5 text-purple-500"></i>Excel Advanced
-                            </li>
-                            <li
-                                class="flex items-center gap-3 group-hover:translate-x-2 transition-transform delay-150">
-                                <i data-lucide="check" class="w-5 h-5 text-purple-500"></i>Power BI
-                            </li>
-                            <li
-                                class="flex items-center gap-3 group-hover:translate-x-2 transition-transform delay-200">
-                                <i data-lucide="check" class="w-5 h-5 text-purple-500"></i>Streamlit Dashboards
-                            </li>
+                        <h3 class="text-xl font-bold mb-6 text-purple-400">Process Improvement</h3>
+                        <ul class="space-y-3 text-gray-400 text-sm">
+                            <li class="flex items-center gap-3"><i data-lucide="check"
+                                    class="w-4 h-4 text-purple-500"></i>Lean Manufacturing & Six Sigma</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check"
+                                    class="w-4 h-4 text-purple-500"></i>TPM, PDCA, 5S, SMED</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check"
+                                    class="w-4 h-4 text-purple-500"></i>Value Stream Mapping (VSM)</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check"
+                                    class="w-4 h-4 text-purple-500"></i>AMDEC / FMEA</li>
                         </ul>
                     </div>
                 </div>
 
-                <!-- Industrial Engineering -->
+                <!-- Data Analysis -->
                 <div class="tilt-card glass-card p-8 rounded-2xl hover:border-pink-500/50 transition-all group"
                     data-tilt data-aos="fade-up" data-aos-delay="200">
                     <div class="tilt-content">
                         <div
                             class="w-16 h-16 rounded-2xl bg-pink-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                            <i data-lucide="settings" class="w-8 h-8 text-pink-400"></i>
+                            <i data-lucide="bar-chart-3" class="w-8 h-8 text-pink-400"></i>
                         </div>
-                        <h3 class="text-2xl font-bold mb-6 text-pink-400">Industrial Engineering</h3>
-                        <ul class="space-y-4 text-gray-400">
-                            <li class="flex items-center gap-3 group-hover:translate-x-2 transition-transform">
-                                <i data-lucide="check" class="w-5 h-5 text-pink-500"></i>Lean Manufacturing
-                            </li>
-                            <li class="flex items-center gap-3 group-hover:translate-x-2 transition-transform delay-75">
-                                <i data-lucide="check" class="w-5 h-5 text-pink-500"></i>Six Sigma
-                            </li>
-                            <li
-                                class="flex items-center gap-3 group-hover:translate-x-2 transition-transform delay-100">
-                                <i data-lucide="check" class="w-5 h-5 text-pink-500"></i>TPM & PDCA
-                            </li>
-                            <li
-                                class="flex items-center gap-3 group-hover:translate-x-2 transition-transform delay-150">
-                                <i data-lucide="check" class="w-5 h-5 text-pink-500"></i>AMDEC / FMEA
-                            </li>
-                            <li
-                                class="flex items-center gap-3 group-hover:translate-x-2 transition-transform delay-200">
-                                <i data-lucide="check" class="w-5 h-5 text-pink-500"></i>VSM, 5S, SMED
-                            </li>
+                        <h3 class="text-xl font-bold mb-6 text-pink-400">Data Analysis</h3>
+                        <ul class="space-y-3 text-gray-400 text-sm">
+                            <li class="flex items-center gap-3"><i data-lucide="check"
+                                    class="w-4 h-4 text-pink-500"></i>Python (Pandas, NumPy) & SQL</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check"
+                                    class="w-4 h-4 text-pink-500"></i>Advanced Excel & Macros</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check"
+                                    class="w-4 h-4 text-pink-500"></i>Data Mining & Statistical Modeling</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check"
+                                    class="w-4 h-4 text-pink-500"></i>Root Cause Analysis Data Tracking</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Performance & KPI Tracking -->
+                <div class="tilt-card glass-card p-8 rounded-2xl hover:border-green-500/50 transition-all group"
+                    data-tilt data-aos="fade-up" data-aos-delay="300">
+                    <div class="tilt-content">
+                        <div
+                            class="w-16 h-16 rounded-2xl bg-green-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="activity" class="w-8 h-8 text-green-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-6 text-green-400">Performance Tracking</h3>
+                        <ul class="space-y-3 text-gray-400 text-sm">
+                            <li class="flex items-center gap-3"><i data-lucide="check"
+                                    class="w-4 h-4 text-green-500"></i>Power BI & Interactive Dashboards</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check"
+                                    class="w-4 h-4 text-green-500"></i>OEE / TRS Evaluation</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check"
+                                    class="w-4 h-4 text-green-500"></i>Business Intelligence Reporting</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check"
+                                    class="w-4 h-4 text-green-500"></i>Cost-Quality-Lead Time Balances</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Automation / Systems -->
+                <div class="tilt-card glass-card p-8 rounded-2xl hover:border-orange-500/50 transition-all group "
+                    data-tilt data-aos="fade-up" data-aos-delay="400">
+                    <div class="tilt-content">
+                        <div
+                            class="w-16 h-16 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="cpu" class="w-8 h-8 text-orange-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-6 text-orange-400">Automation & Systems</h3>
+                        <ul class="space-y-3 text-gray-400 text-sm">
+                            <li class="flex items-center gap-3"><i data-lucide="check"
+                                    class="w-4 h-4 text-orange-500"></i>Process Automation (Python/Scripts)</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check"
+                                    class="w-4 h-4 text-orange-500"></i>ERP Systems (SAP Understanding)</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check"
+                                    class="w-4 h-4 text-orange-500"></i>Streamlit Application Building</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check"
+                                    class="w-4 h-4 text-orange-500"></i>Digital Transformation Initiatives</li>
                         </ul>
                     </div>
                 </div>
             </div>
+
         </div>
     </section>
 
@@ -1099,18 +1499,21 @@
                                 class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs border border-blue-500/20">Product
                                 Design</span>
                         </div>
-                        <h3 class="text-xl font-bold mb-4 group-hover:text-blue-400 transition-colors">PLM – AutoMed
-                            Automatic Medication Dispenser</h3>
+                        <h3 class="text-xl font-bold mb-4 group-hover:text-blue-400 transition-colors">Product Lifecycle
+                            Management – AutoMed Optimization</h3>
                         <ul class="space-y-3 text-gray-400 text-sm mb-6">
                             <li class="flex items-start gap-2"><i data-lucide="chevron-right"
-                                    class="w-4 h-4 text-indigo-500 mt-0.5"></i>Analyse des besoins utilisateur et
-                                définition des exigences fonctionnelles</li>
+                                    class="w-4 h-4 text-indigo-500 mt-0.5 flex-shrink-0"></i><strong>Problem:</strong>
+                                Need for a structured development process for an automated medical device.</li>
                             <li class="flex items-start gap-2"><i data-lucide="chevron-right"
-                                    class="w-4 h-4 text-indigo-500 mt-0.5"></i>Étude de faisabilité technique et analyse
-                                des risques</li>
+                                    class="w-4 h-4 text-indigo-500 mt-0.5 flex-shrink-0"></i><strong>Action:</strong>
+                                Engineered the functional architecture, driving user requirement analysis.</li>
                             <li class="flex items-start gap-2"><i data-lucide="chevron-right"
-                                    class="w-4 h-4 text-indigo-500 mt-0.5"></i>Conception de l'architecture
-                                fonctionnelle et technique</li>
+                                    class="w-4 h-4 text-indigo-500 mt-0.5 flex-shrink-0"></i><strong>Method:</strong>
+                                Applied rigorous PLM methodologies and technical feasibility studies.</li>
+                            <li class="flex items-start gap-2 mt-4 text-indigo-300 font-semibold"><i
+                                    data-lucide="arrow-right" class="w-4 h-4 mt-0.5 flex-shrink-0"></i>Result: Delivered
+                                a comprehensive architectural blueprint optimizing design-to-deployment time.</li>
                         </ul>
                     </div>
                 </div>
@@ -1186,17 +1589,21 @@
                             <span
                                 class="px-3 py-1 rounded-full bg-pink-500/10 text-pink-400 text-xs border border-pink-500/20">ASCM</span>
                         </div>
-                        <h3 class="text-xl font-bold mb-4 group-hover:text-pink-400 transition-colors">ASCM Case
-                            Competition – Supply Chain Strategy</h3>
+                        <h3 class="text-xl font-bold mb-4 group-hover:text-pink-400 transition-colors">Data-Driven
+                            Supply Chain Optimization</h3>
                         <ul class="space-y-3 text-gray-400 text-sm mb-6">
                             <li class="flex items-start gap-2"><i data-lucide="chevron-right"
-                                    class="w-4 h-4 text-purple-500 mt-0.5"></i>Supplier risk scoring via TOPSIS
-                                methodology</li>
+                                    class="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0"></i><strong>Problem:</strong>
+                                Suboptimal supplier selection and inefficient inventory management driving costs.</li>
                             <li class="flex items-start gap-2"><i data-lucide="chevron-right"
-                                    class="w-4 h-4 text-purple-500 mt-0.5"></i>Stock analysis & TPOI calculation</li>
+                                    class="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0"></i><strong>Action:</strong>
+                                Executed advanced stock analysis and formalized supplier risk scoring.</li>
                             <li class="flex items-start gap-2"><i data-lucide="chevron-right"
-                                    class="w-4 h-4 text-purple-500 mt-0.5"></i>Lean cost-quality-lead time optimization
-                            </li>
+                                    class="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0"></i><strong>Method:</strong>
+                                Applied TOPSIS methodology, TPOI calculation, and Lean cost balancing.</li>
+                            <li class="flex items-start gap-2 mt-4 text-purple-300 font-semibold"><i
+                                    data-lucide="arrow-right" class="w-4 h-4 mt-0.5 flex-shrink-0"></i>Result: Delivered
+                                an optimized resilient supply chain framework maximizing cost efficiency.</li>
                         </ul>
                     </div>
                 </div>
@@ -1207,15 +1614,15 @@
     <!-- Activities Section -->
     <section id="activities" class="py-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16" data-aos="fade-up">
+            <div class="text-center mb-16">
                 <h2 class="text-sm font-bold text-blue-500 tracking-widest uppercase mb-2">Engagement</h2>
                 <h3 class="text-4xl md:text-5xl font-bold font-display">Activities & Events</h3>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-8">
+            <div class="activities-scroll-container" id="activities-scroll">
                 <!-- Forum Entreprises -->
-                <div class="glass-card rounded-2xl overflow-hidden group hover:border-green-500/30 transition-all"
-                    data-aos="fade-up">
+                <div
+                    class="activity-card glass-card rounded-2xl overflow-hidden group hover:border-green-500/30 transition-all">
                     <div class="h-64 relative">
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] to-transparent z-10 pointer-events-none">
@@ -1228,12 +1635,13 @@
                             <span
                                 class="px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-xs border border-green-500/30 backdrop-blur-md">Networking</span>
                             <span
-                                class="px-3 py-1 rounded-full bg-teal-500/20 text-teal-400 text-xs border border-teal-500/30 backdrop-blur-md ml-2">ENSAM</span>
+                                class="px-3 py-1 rounded-full bg-teal-500/20 text-teal-400 text-xs border border-teal-500/30 backdrop-blur-md ml-2">Industry
+                                Event</span>
                         </div>
                     </div>
                     <div class="p-8">
-                        <h3 class="text-2xl font-bold mb-4 group-hover:text-green-400 transition-colors">Forum
-                            Entreprises – ENSAM Casablanca</h3>
+                        <h3 class="text-2xl font-bold mb-4 group-hover:text-green-400 transition-colors">Industry
+                            Networking Forum</h3>
                         <ul class="space-y-3 text-gray-400">
                             <li class="flex items-start gap-3"><i data-lucide="arrow-right-circle"
                                     class="w-5 h-5 text-green-500 mt-0.5"></i>Participation in networking sessions with
@@ -1246,8 +1654,8 @@
                 </div>
 
                 <!-- Industrial Day -->
-                <div class="glass-card rounded-2xl overflow-hidden group hover:border-blue-500/30 transition-all"
-                    data-aos="fade-up" data-aos-delay="100">
+                <div
+                    class="activity-card glass-card rounded-2xl overflow-hidden group hover:border-blue-500/30 transition-all">
                     <div class="h-64 relative">
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] to-transparent z-10 pointer-events-none">
@@ -1260,13 +1668,12 @@
                             <span
                                 class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-400 text-xs border border-blue-500/30 backdrop-blur-md">Organization</span>
                             <span
-                                class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-400 text-xs border border-cyan-500/30 backdrop-blur-md ml-2">ENSA
-                                Agadir</span>
+                                class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-400 text-xs border border-cyan-500/30 backdrop-blur-md ml-2">2024</span>
                         </div>
                     </div>
                     <div class="p-8">
-                        <h3 class="text-2xl font-bold mb-4 group-hover:text-blue-400 transition-colors">Industrial Day –
-                            ENSA Agadir (2024)</h3>
+                        <h3 class="text-2xl font-bold mb-4 group-hover:text-blue-400 transition-colors">Industrial Day
+                            (2024)</h3>
                         <ul class="space-y-3 text-gray-400">
                             <li class="flex items-start gap-3"><i data-lucide="arrow-right-circle"
                                     class="w-5 h-5 text-blue-500 mt-0.5"></i>Organizing team member: logistics, company
@@ -1276,8 +1683,8 @@
                 </div>
 
                 <!-- WAM Morocco -->
-                <div class="glass-card rounded-2xl overflow-hidden group hover:border-purple-500/30 transition-all"
-                    data-aos="fade-up">
+                <div
+                    class="activity-card glass-card rounded-2xl overflow-hidden group hover:border-purple-500/30 transition-all">
                     <div class="h-64 relative">
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] to-transparent z-10 pointer-events-none">
@@ -1294,8 +1701,8 @@
                         </div>
                     </div>
                     <div class="p-8">
-                        <h3 class="text-2xl font-bold mb-4 group-hover:text-purple-400 transition-colors">WAM Morocco
-                            2026 – Participant</h3>
+                        <h3 class="text-2xl font-bold mb-4 group-hover:text-purple-400 transition-colors">WAM 2026 –
+                            Participant</h3>
                         <ul class="space-y-3 text-gray-400">
                             <li class="flex items-start gap-3"><i data-lucide="arrow-right-circle"
                                     class="w-5 h-5 text-purple-500 mt-0.5"></i>National competition in engineering,
@@ -1305,8 +1712,8 @@
                 </div>
 
                 <!-- AGRIWATER 4.0 -->
-                <div class="glass-card rounded-2xl overflow-hidden group hover:border-cyan-500/30 transition-all"
-                    data-aos="fade-up" data-aos-delay="100">
+                <div
+                    class="activity-card glass-card rounded-2xl overflow-hidden group hover:border-cyan-500/30 transition-all">
                     <div class="h-64 relative">
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] to-transparent z-10 pointer-events-none">
@@ -1333,8 +1740,8 @@
                     </div>
                 </div>
                 <!-- GITEX Africa 2026 -->
-                <div class="glass-card rounded-2xl overflow-hidden group hover:border-cyan-500/30 transition-all"
-                    data-aos="fade-up" data-aos-delay="100">
+                <div
+                    class="activity-card glass-card rounded-2xl overflow-hidden group hover:border-cyan-500/30 transition-all">
 
                     <!-- Image Grid (2 images) -->
                     <div class="h-64 grid grid-cols-2 gap-1 relative">
@@ -1389,12 +1796,13 @@
             <div class="text-center mb-16" data-aos="fade-up">
                 <h2 class="text-sm font-bold text-blue-500 tracking-widest uppercase mb-2">Contact</h2>
                 <h3 class="text-4xl md:text-5xl font-bold font-display mb-4">Let's Connect</h3>
-                <p class="text-gray-400">Ready to contribute to your supply chain and operations excellence</p>
+                <p class="text-gray-400">Ready to drive your supply chain, operations, and industrial engineering
+                    excellence</p>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-6 mb-12">
+            <div class="flex flex-col sm:flex-row justify-center gap-6 mb-12 max-w-2xl mx-auto">
                 <a href="mailto:redaalhili2001@gmail.com"
-                    class="glass-card p-8 rounded-2xl hover:bg-blue-500/10 hover:border-blue-500/50 transition-all text-center group"
+                    class="glass-card p-8 rounded-2xl hover:bg-blue-500/10 hover:border-blue-500/50 transition-all text-center group flex-1"
                     data-aos="zoom-in" data-aos-delay="0">
                     <div
                         class="w-16 h-16 mx-auto mb-4 rounded-full bg-blue-500/10 flex items-center justify-center group-hover:scale-110 group-hover:bg-blue-500/20 transition-all">
@@ -1406,7 +1814,7 @@
                 </a>
 
                 <a href="https://linkedin.com/in/rida-alhili-042b90278" target="_blank"
-                    class="glass-card p-8 rounded-2xl hover:bg-purple-500/10 hover:border-purple-500/50 transition-all text-center group"
+                    class="glass-card p-8 rounded-2xl hover:bg-purple-500/10 hover:border-purple-500/50 transition-all text-center group flex-1"
                     data-aos="zoom-in" data-aos-delay="100">
                     <div
                         class="w-16 h-16 mx-auto mb-4 rounded-full bg-purple-500/10 flex items-center justify-center group-hover:scale-110 group-hover:bg-purple-500/20 transition-all">
@@ -1419,54 +1827,55 @@
                     <h3 class="font-bold text-lg mb-1">LinkedIn</h3>
                     <p class="text-sm text-gray-400 group-hover:text-purple-300 transition-colors">rida-alhili</p>
                 </a>
-
-                <div class="glass-card p-8 rounded-2xl hover:bg-pink-500/10 hover:border-pink-500/50 transition-all text-center group"
-                    data-aos="zoom-in" data-aos-delay="200">
-                    <div
-                        class="w-16 h-16 mx-auto mb-4 rounded-full bg-pink-500/10 flex items-center justify-center group-hover:scale-110 group-hover:bg-pink-500/20 transition-all">
-                        <i data-lucide="phone" class="w-8 h-8 text-pink-400"></i>
-                    </div>
-                    <h3 class="font-bold text-lg mb-1">Phone</h3>
-                    <p class="text-sm text-gray-400 group-hover:text-pink-300 transition-colors">+212 684 267 918</p>
-                </div>
             </div>
+        </div>
 
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 mt-8">
             <div class="glass-card p-10 rounded-3xl border border-white/10" data-aos="fade-up">
                 <div class="text-center mb-8">
-                    <h3 class="text-2xl font-bold mb-2">Download My Resume</h3>
-                    <p class="text-gray-400">Choose the version that suits your needs</p>
+                    <h3 class="text-2xl font-bold mb-2">My Resume</h3>
+                    <p class="text-gray-400">Preview or download — choose your preferred version</p>
                 </div>
                 <div class="grid md:grid-cols-2 gap-6">
-                    <a href="cv-english.pdf" download
-                        class="group relative overflow-hidden bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white px-8 py-6 rounded-2xl font-bold transition-all transform hover:scale-105 flex flex-col items-center gap-3 shadow-lg shadow-blue-900/50">
-                        <div
-                            class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                        </div>
-                        <i data-lucide="file-text" class="w-8 h-8 relative z-10"></i>
-                        <div class="text-center relative z-10">
-                            <span class="block text-lg">CV English</span>
-                            <span class="text-sm text-blue-200">Download PDF</span>
-                        </div>
-                    </a>
+                    <!-- CV English -->
+                    <div class="flex flex-col gap-3">
+                        <button onclick="openPdf('cv-english.pdf', 'CV English')"
+                            class="group relative overflow-hidden bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white px-8 py-5 rounded-2xl font-bold transition-all transform hover:scale-105 flex items-center justify-center gap-3 shadow-lg shadow-blue-900/50 w-full">
+                            <div
+                                class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            </div>
+                            <i data-lucide="eye" class="w-6 h-6 relative z-10"></i>
+                            <span class="relative z-10 text-lg">Preview CV English</span>
+                        </button>
+                        <a href="cv-english.pdf" download
+                            class="flex items-center justify-center gap-2 text-sm text-blue-400 hover:text-blue-300 transition-colors py-2 border border-blue-500/20 rounded-xl hover:bg-blue-500/10">
+                            <i data-lucide="download" class="w-4 h-4"></i> Download PDF
+                        </a>
+                    </div>
 
-                    <a href="cv-french.pdf" download
-                        class="group relative overflow-hidden bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-500 hover:to-purple-600 text-white px-8 py-6 rounded-2xl font-bold transition-all transform hover:scale-105 flex flex-col items-center gap-3 shadow-lg shadow-purple-900/50">
-                        <div
-                            class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                        </div>
-                        <i data-lucide="file-text" class="w-8 h-8 relative z-10"></i>
-                        <div class="text-center relative z-10">
-                            <span class="block text-lg">CV Français</span>
-                            <span class="text-sm text-purple-200">Télécharger PDF</span>
-                        </div>
-                    </a>
+                    <!-- CV Français -->
+                    <div class="flex flex-col gap-3">
+                        <button onclick="openPdf('cv-french.pdf', 'CV Français')"
+                            class="group relative overflow-hidden bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-500 hover:to-purple-600 text-white px-8 py-5 rounded-2xl font-bold transition-all transform hover:scale-105 flex items-center justify-center gap-3 shadow-lg shadow-purple-900/50 w-full">
+                            <div
+                                class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            </div>
+                            <i data-lucide="eye" class="w-6 h-6 relative z-10"></i>
+                            <span class="relative z-10 text-lg">Preview CV Français</span>
+                        </button>
+                        <a href="cv-french.pdf" download
+                            class="flex items-center justify-center gap-2 text-sm text-purple-400 hover:text-purple-300 transition-colors py-2 border border-purple-500/20 rounded-xl hover:bg-purple-500/10">
+                            <i data-lucide="download" class="w-4 h-4"></i> Télécharger PDF
+                        </a>
+                    </div>
                 </div>
             </div>
+        </div>
 
-            <div class="mt-16 text-center text-gray-600 text-sm">
-                <p>© 2026 Rida Alhili. All rights reserved.</p>
-                <p class="mt-2">Based in Casablanca–Settat, Morocco</p>
-            </div>
+        <div class="mt-16 text-center text-gray-600 text-sm">
+            <p>© 2026 Rida Alhili. All rights reserved.</p>
+
+        </div>
         </div>
     </section>
 
@@ -1516,36 +1925,7 @@
         });
 
         // Typewriter Effect
-        const texts = ['Supply Chain & Operations', 'Lean & TPM Specialist', 'Data-Driven Decision Maker', 'Industrial Engineering Student'];
-        let textIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        const typingElement = document.getElementById('typing-text');
-
-        function type() {
-            const currentText = texts[textIndex];
-            if (isDeleting) {
-                typingElement.textContent = currentText.substring(0, charIndex - 1);
-                charIndex--;
-            } else {
-                typingElement.textContent = currentText.substring(0, charIndex + 1);
-                charIndex++;
-            }
-
-            let typeSpeed = isDeleting ? 50 : 100;
-
-            if (!isDeleting && charIndex === currentText.length) {
-                typeSpeed = 2000;
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                textIndex = (textIndex + 1) % texts.length;
-                typeSpeed = 500;
-            }
-
-            setTimeout(type, typeSpeed);
-        }
-        document.addEventListener('DOMContentLoaded', type);
+        // Typing effect removed
 
         // Mobile Menu Toggle
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -1607,6 +1987,79 @@
 
         // Enable Modal for Marquee Logos
         document.querySelectorAll('.software-logo').forEach(img => img.onclick = () => openImage(img.src));
+
+        // Marquee: JS auto-scroll + touchpad / touch manual control
+        (function () {
+            const mc = document.querySelector('.marquee-container');
+            if (!mc) return;
+
+            // Speed in px per animation frame (~60fps → ~1.5px/frame ≈ 90px/s)
+            const SPEED = 1.2;
+            let userScrolling = false;
+            let resumeTimer = null;
+            let rafId = null;
+            let lastScrollLeft = 0;
+
+            // Get the width of ONE content block (first child) for the loop reset
+            function getHalfWidth() {
+                const first = mc.querySelector('.marquee-content');
+                return first ? first.scrollWidth : mc.scrollWidth / 2;
+            }
+
+            function autoScroll() {
+                if (!userScrolling) {
+                    mc.scrollLeft += SPEED;
+                    // Seamless infinite loop: reset when we've scrolled one full copy
+                    if (mc.scrollLeft >= getHalfWidth()) {
+                        mc.scrollLeft = 0;
+                    }
+                }
+                rafId = requestAnimationFrame(autoScroll);
+            }
+
+            function pauseAndScheduleResume() {
+                userScrolling = true;
+                clearTimeout(resumeTimer);
+                resumeTimer = setTimeout(() => { userScrolling = false; }, 1500);
+            }
+
+            // Touchpad two-finger horizontal swipe
+            mc.addEventListener('wheel', function (e) {
+                if (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 0.5) {
+                    pauseAndScheduleResume();
+                    // Let the browser handle native horizontal scroll
+                }
+            }, { passive: true });
+
+            // Touch drag (mobile / trackpad)
+            let touchStartX = 0;
+            mc.addEventListener('touchstart', function (e) {
+                touchStartX = e.touches[0].clientX;
+                pauseAndScheduleResume();
+            }, { passive: true });
+            mc.addEventListener('touchmove', function () {
+                pauseAndScheduleResume();
+            }, { passive: true });
+
+            // Mouse drag
+            let isMouseDown = false;
+            let mouseStartX = 0;
+            let scrollAtStart = 0;
+            mc.addEventListener('mousedown', function (e) {
+                isMouseDown = true;
+                mouseStartX = e.clientX;
+                scrollAtStart = mc.scrollLeft;
+                pauseAndScheduleResume();
+            });
+            document.addEventListener('mousemove', function (e) {
+                if (!isMouseDown) return;
+                mc.scrollLeft = scrollAtStart - (e.clientX - mouseStartX);
+                pauseAndScheduleResume();
+            });
+            document.addEventListener('mouseup', function () { isMouseDown = false; });
+
+            rafId = requestAnimationFrame(autoScroll);
+        })();
 
         // Close modals with Escape key
         document.addEventListener('keydown', (e) => {
@@ -1698,6 +2151,152 @@
 
         // Initialize Three.js
         initThreeJS();
+
+        // Activities Section: Horizontal drag/touch/wheel scroll
+        (function () {
+            const ac = document.getElementById('activities-scroll');
+            if (!ac) return;
+
+            let isDown = false;
+            let startX = 0;
+            let scrollStart = 0;
+
+            // Mouse drag
+            ac.addEventListener('mousedown', function (e) {
+                isDown = true;
+                startX = e.clientX;
+                scrollStart = ac.scrollLeft;
+                ac.style.cursor = 'grabbing';
+                e.preventDefault();
+            });
+            document.addEventListener('mousemove', function (e) {
+                if (!isDown) return;
+                ac.scrollLeft = scrollStart - (e.clientX - startX);
+            });
+            document.addEventListener('mouseup', function () {
+                isDown = false;
+                ac.style.cursor = '';
+            });
+
+            // Touchpad two-finger horizontal scroll (wheel deltaX)
+            ac.addEventListener('wheel', function (e) {
+                if (Math.abs(e.deltaX) > 0) {
+                    // native horizontal scroll – already works, just prevent page zoom
+                    e.stopPropagation();
+                }
+            }, { passive: true });
+
+            // Touch swipe
+            let touchStart = 0;
+            let scrollAtTouch = 0;
+            ac.addEventListener('touchstart', function (e) {
+                touchStart = e.touches[0].clientX;
+                scrollAtTouch = ac.scrollLeft;
+            }, { passive: true });
+            ac.addEventListener('touchmove', function (e) {
+                ac.scrollLeft = scrollAtTouch - (e.touches[0].clientX - touchStart);
+            }, { passive: true });
+        })();
+    </script>
+
+    <!-- Pro Max Interactions Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. Initialize Lenis (Smooth Scroll)
+            const lenis = new Lenis({
+                duration: 1.2,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                direction: 'vertical',
+                gestureDirection: 'vertical',
+                smooth: true,
+                mouseMultiplier: 1,
+                smoothTouch: false,
+                touchMultiplier: 2,
+                infinite: false,
+            });
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+
+            // Sync AOS with Lenis
+            lenis.on('scroll', () => {
+                AOS.refresh();
+            });
+
+            // 2. Custom Cursor Logic (Only on fine pointers)
+            if (window.matchMedia("(pointer: fine)").matches) {
+                const cursor = document.getElementById("custom-cursor");
+                const cursorDot = document.getElementById("custom-cursor-dot");
+                
+                let mouseX = window.innerWidth / 2;
+                let mouseY = window.innerHeight / 2;
+                let cursorX = mouseX;
+                let cursorY = mouseY;
+
+                window.addEventListener("mousemove", (e) => {
+                    mouseX = e.clientX;
+                    mouseY = e.clientY;
+                    // Move dot instantly
+                    gsap.to(cursorDot, { x: mouseX, y: mouseY, duration: 0.1 });
+                });
+
+                // Animate outer ring smoothly
+                gsap.ticker.add(() => {
+                    const dt = 1.0 - Math.pow(1.0 - 0.2, gsap.ticker.deltaRatio()); 
+                    cursorX += (mouseX - cursorX) * dt;
+                    cursorY += (mouseY - cursorY) * dt;
+                    gsap.set(cursor, { x: cursorX, y: cursorY });
+                });
+
+                // Hover States for Cursor
+                const interactiveElements = document.querySelectorAll("a, button, .cursor-pointer, .software-logo");
+                interactiveElements.forEach(el => {
+                    el.addEventListener("mouseenter", () => document.body.classList.add("cursor-hover-link"));
+                    el.addEventListener("mouseleave", () => document.body.classList.remove("cursor-hover-link"));
+                });
+            }
+
+            // 3. Spotlight Cards
+            const spotlightCards = document.querySelectorAll(".glass-card, .cert-card");
+            spotlightCards.forEach(card => {
+                card.addEventListener("mousemove", (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty("--mouse-x", `${x}px`);
+                    card.style.setProperty("--mouse-y", `${y}px`);
+                });
+            });
+
+            // 4. Magnetic Buttons
+            const magneticElements = document.querySelectorAll(".bg-gradient-to-r.from-blue-600, .group.relative.px-8"); // Target the main buttons
+            magneticElements.forEach(btn => {
+                btn.addEventListener("mousemove", (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    
+                    // Simple magnetic pull using GSAP
+                    gsap.to(btn, {
+                        x: x * 0.3,
+                        y: y * 0.3,
+                        duration: 0.6,
+                        ease: "power3.out"
+                    });
+                });
+
+                btn.addEventListener("mouseleave", () => {
+                    gsap.to(btn, {
+                        x: 0,
+                        y: 0,
+                        duration: 0.6,
+                        ease: "elastic.out(1, 0.3)"
+                    });
+                });
+            });
+        });
     </script>
 </body>
 
